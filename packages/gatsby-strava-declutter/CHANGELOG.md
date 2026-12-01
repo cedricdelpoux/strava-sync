@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0
+
+### Major Changes
+
+- Mark the package as stable with a 1.0.0 release. The API does not change.
+
+### Patch Changes
+
+- Updated dependencies
+  - strava-declutter@1.0.0
+
 ## 0.3.1
 
 ### Patch Changes

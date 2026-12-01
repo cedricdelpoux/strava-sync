@@ -1,6 +1,6 @@
 {
   "name": "gatsby-strava-declutter",
-  "version": "0.3.1",
+  "version": "1.0.0",
   "description": "Gatsby plugin to draw each road of your Strava activities only once on a map",
   "repository": {
     "type": "git",
@@ -51,7 +51,7 @@
     "docs"
   ],
   "dependencies": {
-    "strava-declutter": "^0.1.0"
+    "strava-declutter": "^1.0.0"
   },
   "peerDependencies": {
     "gatsby": ">=3.0.0",
