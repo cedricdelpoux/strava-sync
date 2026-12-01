@@ -29,7 +29,11 @@
       "url": "https://paypal.me/cedricdelpoux"
     }
   ],
-  "author": "Cédric Delpoux",
+  "author": {
+    "name": "Cédric Delpoux",
+    "email": "cedric.delpoux@gmail.com",
+    "url": "https://cedricdelpoux.fr/en"
+  },
   "license": "MIT",
   "private": false,
   "keywords": [
