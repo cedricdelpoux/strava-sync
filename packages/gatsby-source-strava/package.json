@@ -1,6 +1,6 @@
 {
   "name": "gatsby-source-strava",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Gatsby plugin to use Strava as a data source",
   "repository": {
     "type": "git",
@@ -54,7 +54,7 @@
   ],
   "dependencies": {
     "chokidar": "^3.5.3",
-    "strava-sync": "^0.1.0"
+    "strava-sync": "^1.0.0"
   },
   "devDependencies": {
     "react": "^19.3.1",

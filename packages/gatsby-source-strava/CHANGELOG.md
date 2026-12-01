@@ -1,3 +1,10 @@
+## 5.0.1
+
+### Patch Changes
+
+- Updated dependencies
+  - strava-sync@1.0.0
+
 ## 5.0.0
 
 ### Major Changes
