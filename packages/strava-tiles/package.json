@@ -1,6 +1,6 @@
 {
   "name": "strava-tiles",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Compute the map tiles covered by your Strava activities, and draw them as images",
   "repository": {
     "type": "git",
@@ -78,7 +78,7 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "strava-sync": "^0.1.1"
+    "strava-sync": "^1.0.0"
   },
   "devDependencies": {
     "sharp": "^0.35.5"
