@@ -1,3 +1,11 @@
+## 2.0.2
+
+### Patch Changes
+
+- 0dd5737: Delegate to `remark-strava`.
+- Updated dependencies [c87bbf8]
+  - remark-strava@0.1.0
+
 ## 2.0.1
 
 ### Patch Changes
