@@ -20,6 +20,9 @@ flag_management:
     - name: astro-loader-strava-declutter
       paths:
         - packages/astro-loader-strava-declutter/
+    - name: astro-loader-strava-tiles
+      paths:
+        - packages/astro-loader-strava-tiles/
     - name: gatsby-source-strava
       paths:
         - packages/gatsby-source-strava/

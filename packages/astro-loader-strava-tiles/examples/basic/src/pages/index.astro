@@ -1,0 +1,47 @@
+---
+import {getCollection} from "astro:content"
+
+const activities = (await getCollection("activities")).sort(
+  (a, b) => b.data.start_date.getTime() - a.data.start_date.getTime()
+)
+const routes = await getCollection("routes")
+const [athleteTiles] = await getCollection("athleteTiles")
+const activityTiles = new Map(
+  (await getCollection("activityTiles")).map(({id, data}) => [id, data.tiles])
+)
+const routeTiles = new Map(
+  (await getCollection("routeTiles")).map(({id, data}) => [id, data])
+)
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tiles</title>
+  </head>
+  <body>
+    <h1>Tiles</h1>
+    <p>Largest square: {athleteTiles?.data.parts.squareSize ?? 0} tiles</p>
+    <h2>Activities</h2>
+    <ul>
+      {
+        activities.map(({id, data}) => (
+          <li>
+            {data.name}: {activityTiles.get(id)?.length ?? 0} new tiles
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Routes</h2>
+    <ul>
+      {
+        routes.map(({id, data}) => (
+          <li>
+            {data.name}: {routeTiles.get(id)?.all.length ?? 0} tiles,{" "}
+            {routeTiles.get(id)?.new.length ?? 0} new
+          </li>
+        ))
+      }
+    </ul>
+  </body>
+</html>
