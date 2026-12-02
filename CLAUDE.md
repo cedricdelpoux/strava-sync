@@ -4,7 +4,7 @@ npm workspaces monorepo. The core packages (`strava-sync`, `strava-declutter`, `
 
 ## Layout
 
-- `packages/strava-sync`: the core, ESM with JSDoc types built into the git-ignored `types/`, tested with vitest.
+- `packages/strava-sync`: the core (it also exports `syncStrava` and the normalizers shared by the adapters, `gatsby-source-strava` runs its own sequence because it creates the nodes while syncing), ESM with JSDoc types built into the git-ignored `types/`, tested with vitest.
 - `packages/gatsby-source-strava`: the Gatsby plugin (depends on `strava-sync`), tested with vitest against a stubbed `fetch`. Its `example/` is a Gatsby site with its own tooling, it is not a workspace.
 - `packages/strava-declutter` and `packages/strava-tiles`: the declutter and the tiles, framework agnostic like `strava-sync` (ESM, JSDoc types, vitest, a small CLI each). They take the activities as `strava-sync` stores them and return plain data, with an injected `{info, warn, error}` logger. `strava-tiles/images` draws activity images with `sharp`, an optional peer dependency, and `strava-tiles/map` and `strava-tiles/tiles` are the browser-safe helpers.
 - `packages/gatsby-strava-declutter` and `packages/gatsby-strava-tiles`: thin Gatsby adapters over them (options, nodes, schema, plugin order check), that read the nodes of `gatsby-source-strava` (peer dependency `>=4.3.0`). Each has an `example/` site. They load the ES module packages with `import()` in `gatsby-node.js` and lazily in their entry points, since a `require()` of an ES module logs a warning when the package is linked rather than installed. Their `utils/map.js` and `utils/tiles.js` entries are kept for the sites importing them, and `images.js` is the entry for `strava-tiles/images`.

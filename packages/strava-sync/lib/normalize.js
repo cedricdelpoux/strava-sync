@@ -1,3 +1,5 @@
+import {roundPoint} from "./coordinates.js"
+
 const ID_TWIN_SUFFIX = "_str"
 
 const isId = (key) =>
@@ -38,4 +40,52 @@ export const pruneBacklinks = (node, fields) => {
       backlinks.forEach((field) => delete item[field])
     }
   }
+}
+
+const COORDINATE_FIELDS = ["start_latlng", "end_latlng"]
+
+// Strava repeats the activity and the athlete on each of these items
+const REDUNDANT_ACTIVITY_FIELDS = {
+  comments: ["activity_id"],
+  laps: ["activity", "athlete"],
+  photos: ["activity_id", "activity_name", "athlete_id"],
+  segment_efforts: ["activity", "athlete"],
+}
+
+// A kom keeps its activity, the athlete is the owner
+const REDUNDANT_ATHLETE_FIELDS = {koms: ["athlete"]}
+
+// Coordinates of 16 digits or more were stored as strings by older versions
+const toNumber = (value) =>
+  typeof value === "string" && value.trim() !== "" && Number.isFinite(+value)
+    ? +value
+    : value
+
+export const normalizeActivity = (activity) => {
+  const normalized = normalizeIds(activity)
+
+  if (Array.isArray(normalized.coordinates)) {
+    normalized.coordinates = normalized.coordinates.map(roundPoint)
+  }
+
+  COORDINATE_FIELDS.forEach((field) => {
+    if (Array.isArray(normalized[field])) {
+      normalized[field] = normalized[field].map(toNumber)
+    }
+  })
+
+  pruneBacklinks(normalized, REDUNDANT_ACTIVITY_FIELDS)
+
+  return normalized
+}
+
+export const normalizeAthlete = (athlete) => {
+  const normalized = normalizeIds(athlete)
+
+  pruneBacklinks(normalized, REDUNDANT_ATHLETE_FIELDS)
+
+  // An athlete stored by an earlier version still holds the raw routes
+  delete normalized.routes
+
+  return normalized
 }

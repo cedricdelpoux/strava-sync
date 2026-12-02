@@ -107,17 +107,19 @@ const {activities, fetchedCount} = await syncActivities({
 })
 ```
 
-| Function                                  | What it does                                                                                              |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `createClient(options)`                   | Client with token refresh, retries and rate limit handling. `client.get(path, query)` reads the API       |
-| `syncActivities({client, store, ...})`    | Incremental sync. The cursor advances only after a complete walk                                          |
-| `reconcileActivities({client, store, …})` | Deletes, additions and missing details. Changes nothing without `write`, and brakes past 10% of deletions |
-| `fetchActivity({client, store, id, ...})` | Fetches one activity with the details asked, merged into the stored one                                   |
-| `syncRoutes({client, store, ...})`        | Lists the routes, and fetches the streams of the new and edited ones                                      |
-| `getRoutesVersion(routes)`                | A short hash that changes when a route is added, edited or deleted                                        |
-| `fetchAthlete({client, details})`         | The athlete, with koms, stats and zones on demand                                                         |
-| `getAuthorizationUrl`, `exchangeCode`     | The two steps of the OAuth flow, and `generateToken` runs it from the terminal                            |
-| `verifyChallenge`, `handleEvent`          | Webhook helpers                                                                                           |
+| Function                                  | What it does                                                                                               |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `createClient(options)`                   | Client with token refresh, retries and rate limit handling. `client.get(path, query)` reads the API        |
+| `syncActivities({client, store, ...})`    | Incremental sync. The cursor advances only after a complete walk                                           |
+| `reconcileActivities({client, store, …})` | Deletes, additions and missing details. Changes nothing without `write`, and brakes past 10% of deletions  |
+| `fetchActivity({client, store, id, ...})` | Fetches one activity with the details asked, merged into the stored one                                    |
+| `syncRoutes({client, store, ...})`        | Lists the routes, and fetches the streams of the new and edited ones                                       |
+| `getRoutesVersion(routes)`                | A short hash that changes when a route is added, edited or deleted                                         |
+| `syncStrava(options)`                     | The whole sequence in one call: activities, routes with `athlete.withRoutes`, then the athlete             |
+| `normalizeActivity`, `normalizeAthlete`   | Stored activity and athlete in the shape the adapters serve: string ids, rounded coordinates, no backlinks |
+| `fetchAthlete({client, details})`         | The athlete, with koms, stats and zones on demand                                                          |
+| `getAuthorizationUrl`, `exchangeCode`     | The two steps of the OAuth flow, and `generateToken` runs it from the terminal                             |
+| `verifyChallenge`, `handleEvent`          | Webhook helpers                                                                                            |
 
 Every function that logs takes a `logger` with `debug`, `info` and `warn` methods. Nothing is logged by default, `consoleLogger` prints to the console.
 

@@ -1,3 +1,5 @@
+/** @typedef {import("./lib/sync.js").SyncOptions} SyncOptions */
+
 export {exchangeCode, generateToken, getAuthorizationUrl} from "./lib/auth.js"
 export {syncActivities} from "./lib/activities.js"
 export {fetchAthlete} from "./lib/athlete.js"
@@ -11,7 +13,12 @@ export {
 export {persistTokenToEnvFiles} from "./lib/env.js"
 export {StravaError} from "./lib/errors.js"
 export {consoleLogger, silentLogger} from "./lib/logger.js"
-export {normalizeIds, pruneBacklinks} from "./lib/normalize.js"
+export {
+  normalizeActivity,
+  normalizeAthlete,
+  normalizeIds,
+  pruneBacklinks,
+} from "./lib/normalize.js"
 export {
   getNextWindowDate,
   getWaitMs,
@@ -32,6 +39,7 @@ export {
   syncRoutes,
 } from "./lib/routes.js"
 export {createFileStore} from "./lib/store.js"
+export {syncStrava} from "./lib/sync.js"
 export {to10DigitTimestamp, toSeconds} from "./lib/timestamp.js"
 export {handleEvent, verifyChallenge} from "./lib/webhook.js"
 export {
