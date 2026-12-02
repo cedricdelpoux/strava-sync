@@ -1,6 +1,6 @@
 {
   "name": "astro-loader-strava",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Astro content loaders to use Strava as a data source",
   "repository": {
     "type": "git",
