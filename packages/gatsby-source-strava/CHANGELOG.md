@@ -1,3 +1,11 @@
+## 5.0.2
+
+### Patch Changes
+
+- 1bc998a: Build the normalizers on the ones of `strava-sync`.
+- Updated dependencies [6a2b597]
+  - strava-sync@1.1.0
+
 ## 5.0.1
 
 ### Patch Changes
