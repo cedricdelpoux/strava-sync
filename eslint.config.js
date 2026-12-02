@@ -12,6 +12,7 @@ export default [
       "**/example/public/**",
       "**/examples/*/.cache/**",
       "**/examples/*/public/**",
+      "**/examples/*/.next/**",
     ],
   },
   js.configs.recommended,
@@ -27,6 +28,7 @@ export default [
       "packages/strava-declutter/**/*.js",
       "packages/strava-tiles/**/*.js",
       "packages/remark-strava/**/*.js",
+      "packages/next-strava/**/*.js",
     ],
     languageOptions: {
       sourceType: "module",

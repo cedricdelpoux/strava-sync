@@ -1,0 +1,17 @@
+{
+  "name": "next-strava-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 8112",
+    "build": "next build",
+    "start": "next start -p 8112",
+    "token": "strava-sync token"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "next-strava": "file:../..",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

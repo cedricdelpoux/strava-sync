@@ -26,6 +26,9 @@ flag_management:
     - name: gatsby-strava-tiles
       paths:
         - packages/gatsby-strava-tiles/
+    - name: next-strava
+      paths:
+        - packages/next-strava/
     - name: remark-strava
       paths:
         - packages/remark-strava/

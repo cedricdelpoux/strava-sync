@@ -58,6 +58,13 @@ Use Strava as a content source. This monorepo holds the packages that keep a loc
     <td valign="middle">Gatsby site</td>
   </tr>
   <tr>
+    <td align="center" valign="middle"><a href="./packages/next-strava"><img align="texttop" src=".github/assets/icons/next-strava.svg" width="38" height="20" alt="next-strava"></a></td>
+    <td valign="middle"><a href="./packages/next-strava"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=next-strava&color=000605&logo=github&logoColor=white&labelColor=000605" alt="next-strava"></a></td>
+    <td valign="middle"><a href="https://www.npmjs.com/package/next-strava"><img align="texttop" src="https://img.shields.io/npm/v/next-strava.svg?style=flat-square" alt="npm"></a></td>
+    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/next-strava.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
+    <td valign="middle">Next.js site</td>
+  </tr>
+  <tr>
     <td align="center" valign="middle"><a href="./packages/gatsby-strava-declutter"><img align="texttop" src=".github/assets/icons/gatsby-strava-declutter.svg" width="38" height="20" alt="gatsby-strava-declutter"></a></td>
     <td valign="middle"><a href="./packages/gatsby-strava-declutter"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=gatsby-strava-declutter&color=000605&logo=github&logoColor=white&labelColor=000605" alt="gatsby-strava-declutter"></a></td>
     <td valign="middle"><a href="https://www.npmjs.com/package/gatsby-strava-declutter"><img align="texttop" src="https://img.shields.io/npm/v/gatsby-strava-declutter.svg?style=flat-square" alt="npm"></a></td>

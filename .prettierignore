@@ -9,3 +9,4 @@ package-lock.json
 .strava
 .strava-declutter
 coverage
+**/examples/*/.next
