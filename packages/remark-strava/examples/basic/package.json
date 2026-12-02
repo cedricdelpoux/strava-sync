@@ -1,0 +1,21 @@
+{
+  "name": "remark-strava-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "astro": "^7.4.13",
+    "rehype-raw": "^7.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "remark-strava": "file:../..",
+    "strava-sync": "file:../../../strava-sync",
+    "unified": "^11.0.5"
+  }
+}

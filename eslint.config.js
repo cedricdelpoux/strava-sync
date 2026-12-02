@@ -26,6 +26,7 @@ export default [
       "packages/strava-sync/**/*.js",
       "packages/strava-declutter/**/*.js",
       "packages/strava-tiles/**/*.js",
+      "packages/remark-strava/**/*.js",
     ],
     languageOptions: {
       sourceType: "module",
@@ -47,6 +48,8 @@ export default [
     files: [
       "packages/gatsby-remark-strava/gatsby-browser.js",
       "packages/gatsby-remark-strava/test/gatsby-browser.test.js",
+      "packages/remark-strava/embed.js",
+      "packages/remark-strava/test/embed.test.js",
     ],
     languageOptions: {globals: {...globals.node, ...globals.browser}},
   },

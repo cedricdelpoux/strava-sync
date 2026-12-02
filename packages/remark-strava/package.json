@@ -1,0 +1,81 @@
+{
+  "name": "remark-strava",
+  "version": "0.0.0",
+  "description": "Remark plugin to embed Strava activities and routes by their URL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cedricdelpoux/strava-sync.git",
+    "directory": "packages/remark-strava"
+  },
+  "homepage": "https://github.com/cedricdelpoux/strava-sync/tree/main/packages/remark-strava#readme",
+  "bugs": {
+    "url": "https://github.com/cedricdelpoux/strava-sync/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/cedricdelpoux"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/cedricdelpoux"
+    },
+    {
+      "type": "thanks.dev",
+      "url": "https://thanks.dev/u/gh/cedricdelpoux"
+    },
+    {
+      "type": "paypal",
+      "url": "https://paypal.me/cedricdelpoux"
+    }
+  ],
+  "author": {
+    "name": "Cédric Delpoux",
+    "email": "cedric.delpoux@gmail.com",
+    "url": "https://cedricdelpoux.fr/en"
+  },
+  "license": "MIT",
+  "keywords": [
+    "remark",
+    "remark-plugin",
+    "unified",
+    "mdx",
+    "strava",
+    "embed"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./embed": {
+      "types": "./types/embed.d.ts",
+      "default": "./embed.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "embed.js",
+    "lib",
+    "types"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "mdast-util-from-markdown": "^2",
+    "mdast-util-mdx-jsx": "^3",
+    "micromark-extension-mdx-jsx": "^3",
+    "strava-sync": "^1.0.0",
+    "unist-util-visit": "^5"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint . && tsc --noEmit",
+    "test": "vitest run --coverage",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run lint && npm test"
+  }
+}

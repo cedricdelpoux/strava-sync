@@ -87,3 +87,11 @@ jobs:
           files: packages/strava-tiles/coverage/lcov.info
           flags: strava-tiles
           fail_ci_if_error: false
+
+      - uses: codecov/codecov-action@v7
+        if: matrix.node-version == 24
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: packages/remark-strava/coverage/lcov.info
+          flags: remark-strava
+          fail_ci_if_error: false

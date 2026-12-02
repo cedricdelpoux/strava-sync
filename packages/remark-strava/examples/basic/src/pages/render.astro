@@ -1,0 +1,31 @@
+---
+import rehypeRaw from "rehype-raw"
+import rehypeStringify from "rehype-stringify"
+import remarkParse from "remark-parse"
+import remarkRehype from "remark-rehype"
+import remarkStrava from "remark-strava"
+import {unified} from "unified"
+
+import Layout from "../layouts/Layout.astro"
+
+const markdown = `[strava activity 996917972 embed](https://www.strava.com/activities/996917972)
+
+[strava activity 996918133 embed](https://www.strava.com/activities/996918133)`
+
+const file = await unified()
+  .use(remarkParse)
+  .use(remarkStrava, {
+    storeDir: ".strava",
+    render: ({name, distance}) =>
+      `<p class="activity">${name}, ${(distance / 1000).toFixed(1)} km</p>`,
+  })
+  .use(remarkRehype, {allowDangerousHtml: true})
+  .use(rehypeRaw)
+  .use(rehypeStringify)
+  .process(markdown)
+---
+
+<Layout title="Render mode">
+  <h1>Render mode</h1>
+  <Fragment set:html={String(file)} />
+</Layout>

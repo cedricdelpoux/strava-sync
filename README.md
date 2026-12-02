@@ -44,6 +44,13 @@ Use Strava as a content source. This monorepo holds the packages that keep a loc
     <td valign="middle">Tiles on map</td>
   </tr>
   <tr>
+    <td align="center" valign="middle"><a href="./packages/remark-strava"><img align="texttop" src=".github/assets/icons/remark-strava.svg" width="20" height="20" alt="remark-strava"></a></td>
+    <td valign="middle"><a href="./packages/remark-strava"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=remark-strava&color=000605&logo=github&logoColor=white&labelColor=000605" alt="remark-strava"></a></td>
+    <td valign="middle"><a href="https://www.npmjs.com/package/remark-strava"><img align="texttop" src="https://img.shields.io/npm/v/remark-strava.svg?style=flat-square" alt="npm"></a></td>
+    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/remark-strava.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
+    <td valign="middle">Embeds in Markdown</td>
+  </tr>
+  <tr>
     <td align="center" valign="middle"><a href="./packages/gatsby-source-strava"><img align="texttop" src=".github/assets/icons/gatsby-source-strava.svg" width="38" height="20" alt="gatsby-source-strava"></a></td>
     <td valign="middle"><a href="./packages/gatsby-source-strava"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=gatsby-source-strava&color=000605&logo=github&logoColor=white&labelColor=000605" alt="gatsby-source-strava"></a></td>
     <td valign="middle"><a href="https://www.npmjs.com/package/gatsby-source-strava"><img align="texttop" src="https://img.shields.io/npm/v/gatsby-source-strava.svg?style=flat-square" alt="npm"></a></td>
