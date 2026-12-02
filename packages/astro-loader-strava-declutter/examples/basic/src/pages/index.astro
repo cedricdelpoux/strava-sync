@@ -1,0 +1,38 @@
+---
+import {getCollection} from "astro:content"
+
+const activities = (await getCollection("activities")).sort(
+  (a, b) => b.data.start_date.getTime() - a.data.start_date.getTime()
+)
+const declutters = new Map(
+  (await getCollection("declutters")).map(({id, data}) => [id, data])
+)
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Declutter</title>
+  </head>
+  <body>
+    <h1>Declutter</h1>
+    <ul>
+      {
+        activities.map(({id, data}) => {
+          const declutter = declutters.get(id)
+
+          return (
+            <li>
+              {data.name}:{" "}
+              {declutter
+                ? declutter.hidden
+                  ? `hidden (${declutter.reason})`
+                  : `${declutter.parts?.length ?? 0} parts, ${declutter.stubs?.length ?? 0} stubs`
+                : "no track"}
+            </li>
+          )
+        })
+      }
+    </ul>
+  </body>
+</html>

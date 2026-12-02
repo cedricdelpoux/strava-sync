@@ -1,0 +1,5 @@
+dist
+.astro
+.strava
+.strava-declutter
+.env

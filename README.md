@@ -86,6 +86,13 @@ Use Strava as a content source. This monorepo holds the packages that keep a loc
     <td valign="middle">Next.js decluttered map</td>
   </tr>
   <tr>
+    <td align="center" valign="middle"><a href="./packages/astro-loader-strava-declutter"><img align="texttop" src=".github/assets/icons/astro-loader-strava-declutter.svg" width="38" height="20" alt="astro-loader-strava-declutter"></a></td>
+    <td valign="middle"><a href="./packages/astro-loader-strava-declutter"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=astro-loader-strava-declutter&color=000605&logo=github&logoColor=white&labelColor=000605" alt="astro-loader-strava-declutter"></a></td>
+    <td valign="middle"><a href="https://www.npmjs.com/package/astro-loader-strava-declutter"><img align="texttop" src="https://img.shields.io/npm/v/astro-loader-strava-declutter.svg?style=flat-square" alt="npm"></a></td>
+    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/astro-loader-strava-declutter.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
+    <td valign="middle">Astro decluttered map</td>
+  </tr>
+  <tr>
     <td align="center" valign="middle"><a href="./packages/gatsby-strava-tiles"><img align="texttop" src=".github/assets/icons/gatsby-strava-tiles.svg" width="38" height="20" alt="gatsby-strava-tiles"></a></td>
     <td valign="middle"><a href="./packages/gatsby-strava-tiles"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=gatsby-strava-tiles&color=000605&logo=github&logoColor=white&labelColor=000605" alt="gatsby-strava-tiles"></a></td>
     <td valign="middle"><a href="https://www.npmjs.com/package/gatsby-strava-tiles"><img align="texttop" src="https://img.shields.io/npm/v/gatsby-strava-tiles.svg?style=flat-square" alt="npm"></a></td>
