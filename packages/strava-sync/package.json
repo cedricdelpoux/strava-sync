@@ -1,6 +1,6 @@
 {
   "name": "strava-sync",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local cache of your Strava activities and routes: incremental sync within the rate limits, CLI",
   "repository": {
     "type": "git",

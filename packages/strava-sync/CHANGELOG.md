@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+### Patch Changes
+
+- Describe the package as a local cache of your Strava activities and routes.
+
 ## 1.0.0
 
 ### Major Changes
