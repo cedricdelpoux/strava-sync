@@ -1,6 +1,6 @@
 {
   "name": "next-strava",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Next.js integration to use Strava as a data source",
   "repository": {
     "type": "git",
@@ -71,7 +71,7 @@
     "next": ">=14.0.0"
   },
   "dependencies": {
-    "strava-sync": "^1.0.0"
+    "strava-sync": "^1.1.0"
   },
   "scripts": {
     "build": "tsc",
