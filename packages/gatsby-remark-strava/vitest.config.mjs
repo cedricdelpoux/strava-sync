@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     exclude: [...configDefaults.exclude, ".claude/**", "examples/**"],
     coverage: {
-      include: ["index.js", "gatsby-browser.js", "utils/**"],
+      include: ["index.js", "gatsby-browser.js"],
       exclude: ["vitest.config.js"],
       reporter: ["text", "lcov"],
     },

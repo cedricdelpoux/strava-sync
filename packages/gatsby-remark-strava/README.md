@@ -18,12 +18,7 @@
 
 ---
 
-Gatsby remark plugin to embed [Strava](https://www.strava.com/) activities and routes by their URL.
-
-It works in two modes, chosen by its options:
-
-- **Embed mode**, the default, shows the official [Strava embed](https://support.strava.com/hc/en-us/articles/216919437-Sharing-Your-Activities-and-Routes-With-a-Strava-Embed). It needs no token and makes no request.
-- **Render mode**, when you give a `render` function, builds your own markup from the activity. The activity comes from the store of [strava-sync](https://github.com/cedricdelpoux/strava-sync), the one `gatsby-source-strava` fills, and is fetched from Strava only when it is missing.
+Gatsby remark plugin to embed [Strava](https://www.strava.com/) activities and routes by their URL. It is a thin adapter over [remark-strava](https://github.com/cedricdelpoux/strava-sync/tree/main/packages/remark-strava), which holds the link syntax, the two modes (the official Strava embed, or your own markup with `render`) and the options.
 
 > Requires Node 22.12 or later.
 
@@ -50,38 +45,21 @@ module.exports = {
 }
 ```
 
-3. Add a link to your content, alone in its paragraph:
+3. Add a link to your content, alone in its paragraph, see the [remark-strava](https://github.com/cedricdelpoux/strava-sync/tree/main/packages/remark-strava#usage) documentation for the syntax:
 
 ```md
-[strava activity 3657585594 embed](https://www.strava.com/activities/3657585594)
-
-[strava route 3350146254546787420 embed](https://www.strava.com/routes/3350146254546787420)
+[strava activity 9954205531 embed](https://www.strava.com/activities/9954205531)
 ```
 
-The link text must contain "embed" (whatever the case), so that a plain link to an activity stays a link. The URL is `https://www.strava.com/activities/<id>` or `https://www.strava.com/routes/<id>`, with an optional trailing slash or query.
+The options are the ones of [remark-strava](https://github.com/cedricdelpoux/strava-sync/tree/main/packages/remark-strava#options), set under `options`. `storeDir` is the one of `gatsby-source-strava`, and the fetched activities are kept in the Gatsby cache, so the next builds do not fetch them again.
 
-## Embed mode
+## Embed script
 
-The link becomes the placeholder of the official embed, and a small script of the plugin loads `https://strava-embeds.com/embed.js` on the pages that have one. The script replaces each placeholder with an iframe, also when the page is reached by a client side navigation.
+A small script of the plugin (`gatsby-browser.js`) loads `https://strava-embeds.com/embed.js` on the pages that have a placeholder, also when the page is reached by a client side navigation.
 
-```html
-<div
-  class="strava-embed-placeholder"
-  data-embed-type="activity"
-  data-embed-id="3657585594"
-></div>
-```
+## Render mode with MDX
 
-Strava only shows what is public:
-
-- an activity needs its profile and its visibility set to Everyone,
-- a route needs to be public.
-
-Segments are not supported.
-
-## Render mode
-
-Give a `render` function that receives the activity and returns the markup. Routes keep the official embed.
+Give a `render` function, and set `output: "mdx"` with `gatsby-plugin-mdx`, which turns raw HTML nodes into inert `<span dangerouslySetInnerHTML>` elements:
 
 ```js
 module.exports = {
@@ -123,33 +101,9 @@ module.exports = {
 }
 ```
 
-- `render` always receives a detailed activity, the shape of `GET /activities/{id}` (`calories`, `photos.primary.urls`...). The activity is read from the `storeDir` folder first, so a site that uses `gatsby-source-strava` makes no request for the activities it has stored with their details (`resource_state` 3).
-- The API is called, with `strava-sync`, for an activity that is missing from the store or that the store only holds as a summary of the list (`resource_state` 2). It needs `stravaClientId`, `stravaClientSecret` and `stravaToken`. Up to 4 requests run at once, and the activity is kept in the Gatsby cache, so the next builds do not fetch it again.
-- Without the token options, a summary of the store is passed to `render` as it is, with one warning, and a missing activity stays a link.
-- When `gatsby-source-strava` stores the list of photos, `photos` is that list and the summary is under `photos_summary`. `render` gets the shape of the API, with the summary back under `photos`.
-- Generate the token with `npx strava-sync token`, see the [strava-sync](https://github.com/cedricdelpoux/strava-sync) documentation.
-
-## Usage with MDX
-
-`gatsby-plugin-mdx` turns raw HTML nodes into inert `<span dangerouslySetInnerHTML>` elements. Set `output: "mdx"` to emit JSX elements instead, in both modes.
-
-With `output: "mdx"`, the markup returned by `render` must be a single JSX element, so use `className` instead of `class` and an object for `style`. Every tag goes through the components given to `MDXProvider`, so a custom tag such as `<strava>` can be mapped to a React component. A capitalized tag must be provided there, otherwise MDX throws.
+Every tag goes through the components given to `MDXProvider`, so a custom tag such as `<strava>` can be mapped to a React component.
 
 See the [remark](./examples/remark) example for the embed mode, and the [mdx](./examples/mdx) one for the render mode.
-
-## Options
-
-| Option               | Default     | Description                                                                          |
-| -------------------- | ----------- | ------------------------------------------------------------------------------------ |
-| `render`             |             | Function receiving the activity and returning the markup. It switches to render mode |
-| `output`             | `"html"`    | `"html"` for `gatsby-transformer-remark`, `"mdx"` for `gatsby-plugin-mdx` (MDX v2+)  |
-| `storeDir`           | `".strava"` | Store folder, relative to the site, the same as the `gatsby-source-strava` option    |
-| `stravaClientId`     |             | Strava application client ID, to fetch an activity missing from the store            |
-| `stravaClientSecret` |             | Strava application client secret                                                     |
-| `stravaToken`        |             | Strava token, as generated by `strava-sync token`                                    |
-| `debug`              | `false`     | Logs every embed that succeeds                                                       |
-
-A link that cannot be turned into an embed, because of a failing `render` or a missing activity, stays a link and logs a warning.
 
 ## Migrating from 1.x
 

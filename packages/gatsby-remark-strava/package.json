@@ -49,15 +49,10 @@
     "node": ">=22.12"
   },
   "files": [
-    "gatsby-browser.js",
-    "utils"
+    "gatsby-browser.js"
   ],
   "dependencies": {
-    "mdast-util-from-markdown": "^2",
-    "mdast-util-mdx-jsx": "^3",
-    "micromark-extension-mdx-jsx": "^2",
-    "strava-sync": "^1.0.0",
-    "unist-util-visit": "^2.0.3"
+    "remark-strava": "^0.0.0"
   },
   "devDependencies": {
     "react": "^18.0.0",
