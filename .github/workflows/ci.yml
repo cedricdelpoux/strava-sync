@@ -103,3 +103,11 @@ jobs:
           files: packages/next-strava/coverage/lcov.info
           flags: next-strava
           fail_ci_if_error: false
+
+      - uses: codecov/codecov-action@v7
+        if: matrix.node-version == 24
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: packages/astro-loader-strava/coverage/lcov.info
+          flags: astro-loader-strava
+          fail_ci_if_error: false

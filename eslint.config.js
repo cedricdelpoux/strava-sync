@@ -13,6 +13,8 @@ export default [
       "**/examples/*/.cache/**",
       "**/examples/*/public/**",
       "**/examples/*/.next/**",
+      "**/examples/*/dist/**",
+      "**/examples/*/.astro/**",
     ],
   },
   js.configs.recommended,
@@ -29,6 +31,7 @@ export default [
       "packages/strava-tiles/**/*.js",
       "packages/remark-strava/**/*.js",
       "packages/next-strava/**/*.js",
+      "packages/astro-loader-strava/**/*.js",
     ],
     languageOptions: {
       sourceType: "module",
@@ -56,7 +59,10 @@ export default [
     languageOptions: {globals: {...globals.node, ...globals.browser}},
   },
   {
-    files: ["packages/*/example/**/*.js", "packages/*/examples/**/*.js"],
+    files: [
+      "packages/*/example/**/*.{js,mjs}",
+      "packages/*/examples/**/*.{js,mjs}",
+    ],
     languageOptions: {
       sourceType: "module",
       parserOptions: {ecmaFeatures: {jsx: true}},

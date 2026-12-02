@@ -10,3 +10,5 @@ package-lock.json
 .strava-declutter
 coverage
 **/examples/*/.next
+**/examples/*/.astro
+**/examples/*/dist

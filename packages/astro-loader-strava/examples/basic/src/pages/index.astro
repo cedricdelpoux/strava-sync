@@ -1,0 +1,34 @@
+---
+import {getCollection} from "astro:content"
+
+const [athlete] = await getCollection("athlete")
+const activities = (await getCollection("activities")).sort(
+  (a, b) => b.data.start_date.getTime() - a.data.start_date.getTime()
+)
+const routes = await getCollection("routes")
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Strava</title>
+  </head>
+  <body>
+    <h1>{athlete?.data.firstname} {athlete?.data.lastname}</h1>
+    <h2>Activities</h2>
+    <ul>
+      {
+        activities.map(({id, data}) => (
+          <li>
+            <a href={`/activities/${id}`}>{data.name}</a>,{" "}
+            {(data.distance / 1000).toFixed(1)} km
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Routes</h2>
+    <ul>
+      {routes.map(({data}) => <li>{data.name}</li>)}
+    </ul>
+  </body>
+</html>

@@ -14,6 +14,9 @@ flag_management:
   default_rules:
     carryforward: true
   individual_flags:
+    - name: astro-loader-strava
+      paths:
+        - packages/astro-loader-strava/
     - name: gatsby-source-strava
       paths:
         - packages/gatsby-source-strava/

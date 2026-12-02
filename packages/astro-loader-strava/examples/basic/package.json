@@ -1,0 +1,16 @@
+{
+  "name": "astro-loader-strava-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "token": "strava-sync token"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "astro-loader-strava": "file:../..",
+    "strava-sync": "file:../../../strava-sync"
+  }
+}

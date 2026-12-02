@@ -1,0 +1,31 @@
+---
+import {getCollection} from "astro:content"
+
+export async function getStaticPaths() {
+  const activities = await getCollection("activities")
+
+  return activities.map((activity) => ({
+    params: {id: activity.id},
+    props: {activity},
+  }))
+}
+
+const {activity} = Astro.props
+const {data} = activity
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{data.name}</title>
+  </head>
+  <body>
+    <a href="/">All activities</a>
+    <h1>{data.name}</h1>
+    <p>
+      {data.sport_type ?? data.type}, {(data.distance / 1000).toFixed(1)} km,
+      {Math.round(data.moving_time / 60)} min, {data.total_elevation_gain} m D+
+    </p>
+    <p>{data.coordinates?.length ?? 0} points on the map</p>
+  </body>
+</html>
