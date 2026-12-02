@@ -1,6 +1,6 @@
 {
   "name": "next-strava-tiles",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Next.js integration to compute the map tiles covered by your Strava activities",
   "repository": {
     "type": "git",
