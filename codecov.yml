@@ -35,6 +35,9 @@ flag_management:
     - name: next-strava-declutter
       paths:
         - packages/next-strava-declutter/
+    - name: next-strava-tiles
+      paths:
+        - packages/next-strava-tiles/
     - name: remark-strava
       paths:
         - packages/remark-strava/

@@ -8,6 +8,7 @@ types
 package-lock.json
 .strava
 .strava-declutter
+.strava-tiles
 coverage
 **/examples/*/.next
 **/examples/*/.astro

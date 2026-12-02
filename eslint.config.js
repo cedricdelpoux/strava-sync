@@ -32,6 +32,7 @@ export default [
       "packages/remark-strava/**/*.js",
       "packages/next-strava/**/*.js",
       "packages/next-strava-declutter/**/*.js",
+      "packages/next-strava-tiles/**/*.js",
       "packages/astro-loader-strava/**/*.js",
     ],
     languageOptions: {
