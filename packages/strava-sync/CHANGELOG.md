@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+### Minor Changes
+
+- 6a2b597: Export `syncStrava` and the normalizers.
+
 ## 1.0.1
 
 ### Patch Changes
