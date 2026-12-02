@@ -1,6 +1,6 @@
 {
   "name": "next-strava-declutter",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Next.js integration to draw each road of your Strava activities only once on a map",
   "repository": {
     "type": "git",
