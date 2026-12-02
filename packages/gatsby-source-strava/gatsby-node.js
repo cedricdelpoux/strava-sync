@@ -192,9 +192,6 @@ exports.sourceNodes = async (
 
     const normalizedAthlete = normalizeAthlete(athlete)
 
-    // An athlete stored by an earlier version still holds the raw routes
-    delete normalizedAthlete.routes
-
     if (normalizedRoutes) {
       normalizedAthlete.routes = normalizedRoutes
     }
