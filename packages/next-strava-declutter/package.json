@@ -1,0 +1,85 @@
+{
+  "name": "next-strava-declutter",
+  "version": "0.0.0",
+  "description": "Next.js integration to draw each road of your Strava activities only once on a map",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cedricdelpoux/strava-sync.git",
+    "directory": "packages/next-strava-declutter"
+  },
+  "homepage": "https://github.com/cedricdelpoux/strava-sync/tree/main/packages/next-strava-declutter#readme",
+  "bugs": {
+    "url": "https://github.com/cedricdelpoux/strava-sync/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/cedricdelpoux"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/cedricdelpoux"
+    },
+    {
+      "type": "thanks.dev",
+      "url": "https://thanks.dev/u/gh/cedricdelpoux"
+    },
+    {
+      "type": "paypal",
+      "url": "https://paypal.me/cedricdelpoux"
+    }
+  ],
+  "author": {
+    "name": "Cédric Delpoux",
+    "email": "cedric.delpoux@gmail.com",
+    "url": "https://cedricdelpoux.fr/en"
+  },
+  "license": "MIT",
+  "keywords": [
+    "next",
+    "next.js",
+    "nextjs",
+    "next-plugin",
+    "nextjs-plugin",
+    "next-config",
+    "app-router",
+    "strava",
+    "declutter",
+    "map",
+    "activities"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./declutter": {
+      "types": "./types/lib/declutter.d.ts",
+      "default": "./lib/declutter.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "types"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "peerDependencies": {
+    "next": ">=14.0.0"
+  },
+  "dependencies": {
+    "strava-declutter": "^1.0.0",
+    "strava-sync": "^1.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint . && tsc --noEmit",
+    "test": "vitest run --coverage",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run lint && npm test"
+  }
+}
