@@ -1,3 +1,4 @@
+import * as acorn from "acorn"
 import {fromMarkdown} from "mdast-util-from-markdown"
 import {mdxJsxFromMarkdown} from "mdast-util-mdx-jsx"
 import {mdxJsx} from "micromark-extension-mdx-jsx"
@@ -8,7 +9,8 @@ const dedent = (markup) => markup.replace(/^[ \t]+/gm, "").trim()
 
 export const toJsxNode = (markup) => {
   const tree = fromMarkdown(dedent(markup), {
-    extensions: [mdxJsx()],
+    // acorn gives the {expression} attributes the estree MDX compiles
+    extensions: [mdxJsx({acorn, addResult: true})],
     mdastExtensions: [mdxJsxFromMarkdown()],
   })
   const [jsxNode] = tree.children

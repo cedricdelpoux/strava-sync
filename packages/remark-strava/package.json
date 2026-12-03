@@ -65,6 +65,7 @@
     "node": ">=22.12"
   },
   "dependencies": {
+    "acorn": "^8.19.0",
     "mdast-util-from-markdown": "^2",
     "mdast-util-mdx-jsx": "^3",
     "micromark-extension-mdx-jsx": "^3",
@@ -77,5 +78,8 @@
     "test": "vitest run --coverage",
     "prepack": "npm run build",
     "prepublishOnly": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@mdx-js/mdx": "^3.1.1"
   }
 }
