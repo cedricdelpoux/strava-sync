@@ -13,3 +13,4 @@ coverage
 **/examples/*/.next
 **/examples/*/.astro
 **/examples/*/dist
+.claude
