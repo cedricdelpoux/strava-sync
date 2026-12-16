@@ -1,6 +1,6 @@
 {
   "name": "strava-match-osrm",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "The OSRM engine of strava-match: snaps your Strava activities onto the OpenStreetMap network, locally",
   "repository": {
     "type": "git",
