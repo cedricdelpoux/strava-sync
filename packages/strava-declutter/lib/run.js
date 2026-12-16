@@ -21,6 +21,31 @@ const getDigest = (minZoom, maxZoom, maxOverlapFactor) =>
 
 const hasTrack = ({coordinates}) => coordinates && coordinates.length > 1
 
+const isPoint = (point) =>
+  Array.isArray(point) &&
+  point.length === 2 &&
+  point.every((value) => typeof value === "number")
+
+// The fingerprint of the entry is made of these coordinates, so a changed
+// line declutters its activity again
+const getTrackCoordinates = (activity, getCoordinates) => {
+  const coordinates = getCoordinates?.(activity)
+
+  if (coordinates === null || coordinates === undefined) return activity
+
+  if (
+    !Array.isArray(coordinates) ||
+    coordinates.length < 2 ||
+    !coordinates.every(isPoint)
+  ) {
+    throw new Error(
+      `Invalid getCoordinates result for activity ${activity.id}, expected null or an array of at least 2 [lng, lat] pairs`
+    )
+  }
+
+  return {...activity, coordinates}
+}
+
 /**
  * @typedef {object} DeclutterActivity
  * @property {string | number} id
@@ -46,6 +71,7 @@ const hasTrack = ({coordinates}) => coordinates && coordinates.length > 1
  * @param {number} [options.minZoom]
  * @param {number} [options.maxZoom]
  * @param {number} [options.maxOverlapFactor]
+ * @param {(activity: any) => number[][] | null | undefined} [options.getCoordinates]
  * @param {import("./logger.js").Logger} [options.logger]
  * @returns {Promise<{results: Map<string | number, DeclutterResult>, shownCount: number, hiddenCount: number, declutteredCount: number}>}
  */
@@ -56,11 +82,17 @@ export const declutterActivities = async ({
   minZoom,
   maxZoom,
   maxOverlapFactor,
+  getCoordinates,
   logger = silentLogger,
 }) => {
-  const compared = activities.filter(
-    (activity) => hasTrack(activity) && filter(activity)
-  )
+  if (getCoordinates !== undefined && typeof getCoordinates !== "function") {
+    throw new Error("Invalid declutter getCoordinates, expected a function")
+  }
+
+  const compared = activities
+    .filter((activity) => filter(activity))
+    .map((activity) => getTrackCoordinates(activity, getCoordinates))
+    .filter(hasTrack)
   const digest = getDigest(minZoom, maxZoom, maxOverlapFactor)
   const previous = store ? await store.read(digest) : null
   const {results, entries, reused} = declutterWithState(

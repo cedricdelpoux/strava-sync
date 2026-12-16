@@ -33,6 +33,7 @@ kept between builds, and a new activity takes less than a second. See
 | `minZoom`          | `6`     | The lowest zoom generalized, the lower ones draw its lines                   |
 | `maxZoom`          | `12`    | The highest zoom generalized, the full tracks show from the next one         |
 | `maxOverlapFactor` | `4`     | The longest stretch shared with a drawn activity that stays drawn, see below |
+| `getCoordinates`   | the GPS | `(activity) => [[lng, lat], ...] \| null`, the line to declutter, see below  |
 
 Only activities with at least two points are ever compared. An activity left
 out by `filter` gets no result.
@@ -54,6 +55,19 @@ shared stretch shorter than 160 m stays drawn when zoomed in. A higher value
 keeps longer stretches, with more doubled lines but fewer broken ones. `0`
 hides every shared stretch, with the fewest doubled lines and the most broken
 ones.
+
+### `getCoordinates`
+
+By default an activity is decluttered on its GPS. `getCoordinates` returns
+another line for it, for example the map-matched line of the activity, which
+follows the roads where the GPS drifts. It receives the activity and returns
+`[[lng, lat], ...]` with at least two points, or `null` to keep the GPS of
+that activity. Anything else throws an error naming the activity.
+
+Only the declutter reads this line: the squares and everything else you build
+from the activities keep the GPS. Changing the line of an activity declutters
+it again, and the activities after it, like any other change.
+The function itself is not compared between runs, only the line it returns.
 
 ### Which activity draws a road
 

@@ -61,6 +61,7 @@ const {results} = await declutterActivities({
   minZoom: 6,
   maxZoom: 12,
   maxOverlapFactor: 4,
+  getCoordinates: (activity) => matchedLines.get(activity.id), // null keeps the GPS
   logger: consoleLogger,
 })
 
