@@ -57,6 +57,7 @@ const createLogger = (reporter) => ({
   info: (message) => reporter.info(`strava-match: ${message}`),
   warn: (message) => reporter.warn(`strava-match: ${message}`),
   error: (message) => reporter.error(`strava-match: ${message}`),
+  debug: (message) => reporter.verbose(`strava-match: ${message}`),
 })
 
 let lastUpdate = Promise.resolve()
