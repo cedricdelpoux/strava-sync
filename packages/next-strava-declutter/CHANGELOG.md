@@ -1,5 +1,16 @@
 # next-strava-declutter
 
+## 1.2.0
+
+### Minor Changes
+
+- a72ca74: The adapters now pass the new `getCoordinates` option of `strava-declutter` through, so a site can declutter another line than the GPS, such as a map-matched one. In Gatsby the function also receives `getNode`, so a site can read the nodes of another plugin without any dependency between the two packages.
+
+### Patch Changes
+
+- Updated dependencies [70a8aee]
+  - strava-declutter@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes
