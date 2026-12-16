@@ -1,5 +1,11 @@
 # gatsby-strava-match
 
+## 1.0.1
+
+### Patch Changes
+
+- ae78a7d: Add `strava-match-osrm` as an optional peer dependency, for `engine: "osrm"`.
+
 ## 1.0.0
 
 ### Major Changes
