@@ -76,7 +76,7 @@ export const matchActivity = async (
   const points = kept.map((index) => track[index])
 
   if (removed.length) {
-    logger.info(`${activity.id}: ${removed.length} GPS spike points removed`)
+    logger.debug?.(`${activity.id}: ${removed.length} GPS spike points removed`)
   }
 
   const table = await readWays(engine.dir)
@@ -115,7 +115,7 @@ export const matchActivity = async (
     addTrailKinds,
     logger: {
       ...logger,
-      info: (message) => logger.info(`${activity.id}: ${message}`),
+      debug: (message) => logger.debug?.(`${activity.id}: ${message}`),
       warn: (message) => logger.warn(`${activity.id}: ${message}`),
     },
     thresholds,

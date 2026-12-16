@@ -202,7 +202,7 @@ export const rematchGpsPieces = async (
       .map(([reason, count]) => `${count} ${reason}`)
       .join(", ")
 
-    logger.info(
+    logger.debug?.(
       `Second pass: ${stats.tried} tried, ${stats.accepted} accepted` +
         (rejected ? `, rejected: ${rejected}` : "")
     )

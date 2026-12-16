@@ -70,7 +70,12 @@ const matchWith = async (
 const sources = (result) =>
   result.features.map(({properties}) => properties.source)
 
-const logger = () => ({info: vi.fn(), warn: vi.fn(), error: vi.fn()})
+const logger = () => ({
+  info: vi.fn(),
+  warn: vi.fn(),
+  error: vi.fn(),
+  debug: vi.fn(),
+})
 
 let dir
 let messages
@@ -119,9 +124,10 @@ describe("second pass", () => {
     expect(coordinates[0]).toEqual(at(0, 0))
     expect(coordinates.at(-1)).toEqual(at(200, 0))
     expect(lineLength(coordinates)).toBeGreaterThan(190)
-    expect(messages.info).toHaveBeenCalledWith(
+    expect(messages.debug).toHaveBeenCalledWith(
       expect.stringContaining("1 tried, 1 accepted")
     )
+    expect(messages.info).not.toHaveBeenCalled()
   })
 
   it("keeps the GPS when a point of the stretch is still unmatched", async () => {
@@ -131,7 +137,7 @@ describe("second pass", () => {
     }))
 
     expect(sources(result)).toContain("gps")
-    expect(messages.info).toHaveBeenCalledWith(
+    expect(messages.debug).toHaveBeenCalledWith(
       expect.stringContaining("rejected: 1 unmatched")
     )
     assertContinuous(result, expect)
@@ -152,7 +158,7 @@ describe("second pass", () => {
     })
 
     expect(sources(result)).toContain("gps")
-    expect(messages.info).toHaveBeenCalledWith(
+    expect(messages.debug).toHaveBeenCalledWith(
       expect.stringContaining("rejected: 1 unmatched")
     )
   })
@@ -164,7 +170,7 @@ describe("second pass", () => {
     }))
 
     expect(sources(result)).toContain("gps")
-    expect(messages.info).toHaveBeenCalledWith(
+    expect(messages.debug).toHaveBeenCalledWith(
       expect.stringContaining("rejected: 1 far")
     )
     assertContinuous(result, expect)
@@ -191,7 +197,7 @@ describe("second pass", () => {
     })
 
     expect(sources(result)).toContain("gps")
-    expect(messages.info).toHaveBeenCalledWith(
+    expect(messages.debug).toHaveBeenCalledWith(
       expect.stringContaining("rejected: 1 length")
     )
   })
@@ -214,7 +220,7 @@ describe("second pass", () => {
     )
 
     expect(sources(result)).toContain("gps")
-    expect(messages.info).toHaveBeenCalledWith(
+    expect(messages.debug).toHaveBeenCalledWith(
       expect.stringContaining("rejected: 1 length")
     )
   })
