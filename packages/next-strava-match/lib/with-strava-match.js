@@ -20,6 +20,9 @@ const createLogger = () => ({
   info: (message) => console.log(`strava-match: ${message}`),
   warn: (message) => console.warn(`strava-match: ${message}`),
   error: (message) => console.error(`strava-match: ${message}`),
+  debug: (message) => {
+    if (process.env.DEBUG) console.debug(`strava-match: ${message}`)
+  },
 })
 
 let matching
