@@ -67,6 +67,7 @@ test("passes the options and the declutter store", async () => {
     filter: () => true,
     minZoom: 8,
     maxZoom: 14,
+    maxOverlapFactor: 0,
     storeDir: join(root, "declutter"),
     logger: logger(),
   }
@@ -79,6 +80,7 @@ test("passes the options and the declutter store", async () => {
     filter: options.filter,
     minZoom: 8,
     maxZoom: 14,
+    maxOverlapFactor: 0,
     logger: options.logger,
   })
   expect(call.store.dir).toBe(join(root, "declutter"))

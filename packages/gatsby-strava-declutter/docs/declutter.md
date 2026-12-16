@@ -46,12 +46,13 @@ module.exports = {
 }
 ```
 
-| Option     | Default               | What it is                                                           |
-| ---------- | --------------------- | -------------------------------------------------------------------- |
-| `filter`   | every activity kept   | `(activity) => boolean`, the `StravaActivity` nodes to compare       |
-| `minZoom`  | `6`                   | The lowest zoom generalized, the lower ones draw its lines           |
-| `maxZoom`  | `12`                  | The highest zoom generalized, the full tracks show from the next one |
-| `storeDir` | `".strava-declutter"` | Where the result is kept between builds, see [Store](#store)         |
+| Option             | Default               | What it is                                                                                                                                                                                                                                                                               |
+| ------------------ | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `filter`           | every activity kept   | `(activity) => boolean`, the `StravaActivity` nodes to compare                                                                                                                                                                                                                           |
+| `minZoom`          | `6`                   | The lowest zoom generalized, the lower ones draw its lines                                                                                                                                                                                                                               |
+| `maxZoom`          | `12`                  | The highest zoom generalized, the full tracks show from the next one                                                                                                                                                                                                                     |
+| `maxOverlapFactor` | `4`                   | The longest shared stretch kept drawn, as a multiple of the proximity distance of the zoom, `0` hides every shared stretch, see [the options of `strava-declutter`](https://github.com/cedricdelpoux/strava-sync/blob/main/packages/strava-declutter/docs/declutter.md#maxoverlapfactor) |
+| `storeDir`         | `".strava-declutter"` | Where the result is kept between builds, see [Store](#store)                                                                                                                                                                                                                             |
 
 Only activities with at least two points are ever compared. An activity left
 out by `filter` gets no `declutter` (`null`).

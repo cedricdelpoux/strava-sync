@@ -85,13 +85,14 @@ Add the store to your `.gitignore`, it is rebuilt from Strava:
 
 Returns a Next.js config function. `nextConfig` is the config returned by `withStrava`, an object or a config function. It throws an error when `withStrava` is not inside, as `gatsby-strava-declutter` does when `gatsby-source-strava` is not before it.
 
-| Option     | Required | Type     | Default                 | Example                                            |
-| ---------- | -------- | -------- | ----------------------- | -------------------------------------------------- |
-| `filter`   | `false`  | Function | every activity kept     | `(activity) => activity.visibility === "everyone"` |
-| `minZoom`  | `false`  | Number   | `6`                     | `8`                                                |
-| `maxZoom`  | `false`  | Number   | `12`                    | `14`                                               |
-| `storeDir` | `false`  | String   | `".strava-declutter"`   | `"data/declutter"`                                 |
-| `logger`   | `false`  | Object   | `console` with a prefix | `{info, warn, error}`                              |
+| Option             | Required | Type     | Default                 | Example                                            |
+| ------------------ | -------- | -------- | ----------------------- | -------------------------------------------------- |
+| `filter`           | `false`  | Function | every activity kept     | `(activity) => activity.visibility === "everyone"` |
+| `minZoom`          | `false`  | Number   | `6`                     | `8`                                                |
+| `maxZoom`          | `false`  | Number   | `12`                    | `14`                                               |
+| `maxOverlapFactor` | `false`  | Number   | `4`                     | `0`                                                |
+| `storeDir`         | `false`  | String   | `".strava-declutter"`   | `"data/declutter"`                                 |
+| `logger`           | `false`  | Object   | `console` with a prefix | `{info, warn, error}`                              |
 
 `filter` receives the activity as `getActivity` of `next-strava` returns it. `storeDir` is relative to the root of your project, it keeps the result between builds: [read how](https://github.com/cedricdelpoux/strava-sync/blob/main/packages/strava-declutter/docs/declutter.md#store) a new activity declutters in less than a second.
 

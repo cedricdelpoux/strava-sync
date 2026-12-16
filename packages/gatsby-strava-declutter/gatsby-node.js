@@ -8,6 +8,7 @@ exports.pluginOptionsSchema = ({Joi}) =>
     filter: Joi.function(),
     minZoom: Joi.number().integer().min(0),
     maxZoom: Joi.number().integer().min(0),
+    maxOverlapFactor: Joi.number().min(0),
     storeDir: Joi.string(),
   })
 
@@ -76,7 +77,13 @@ async function runUpdate(args, options) {
     reporter,
     store,
   } = args
-  const {minZoom, maxZoom, filter, storeDir = ".strava-declutter"} = options
+  const {
+    minZoom,
+    maxZoom,
+    maxOverlapFactor,
+    filter,
+    storeDir = ".strava-declutter",
+  } = options
   const {createDeclutterStore, declutterActivities} =
     await import("strava-declutter")
   const activityNodesById = new Map(
@@ -94,6 +101,7 @@ async function runUpdate(args, options) {
     filter,
     minZoom,
     maxZoom,
+    maxOverlapFactor,
     logger: createLogger(reporter),
   })
   const nodeIds = new Set()

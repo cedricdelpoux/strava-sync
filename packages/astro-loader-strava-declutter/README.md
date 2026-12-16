@@ -78,14 +78,15 @@ The [`examples/basic`](./examples/basic) site lists the declutter of each activi
 
 ### Options
 
-| Option         | Required | Type     | Default               | Example                                            |
-| -------------- | -------- | -------- | --------------------- | -------------------------------------------------- |
-| `filter`       | `false`  | Function | every activity kept   | `(activity) => activity.visibility === "everyone"` |
-| `minZoom`      | `false`  | Number   | `6`                   | `8`                                                |
-| `maxZoom`      | `false`  | Number   | `12`                  | `14`                                               |
-| `declutterDir` | `false`  | String   | `".strava-declutter"` | `"data/declutter"`                                 |
+| Option             | Required | Type     | Default               | Example                                            |
+| ------------------ | -------- | -------- | --------------------- | -------------------------------------------------- |
+| `filter`           | `false`  | Function | every activity kept   | `(activity) => activity.visibility === "everyone"` |
+| `minZoom`          | `false`  | Number   | `6`                   | `8`                                                |
+| `maxZoom`          | `false`  | Number   | `12`                  | `14`                                               |
+| `maxOverlapFactor` | `false`  | Number   | `4`                   | `0`                                                |
+| `declutterDir`     | `false`  | String   | `".strava-declutter"` | `"data/declutter"`                                 |
 
-`filter` receives the activity as the `astro-loader-strava` collection stores it. `declutterDir` keeps the result between builds, [read how](https://github.com/cedricdelpoux/strava-sync/blob/main/packages/strava-declutter/docs/declutter.md#store) a new activity declutters in less than a second. `storeDir` is relative to the root of the Astro site. The loader reads the store that `astro-loader-strava` syncs, `.strava` by default.
+`maxOverlapFactor` is the longest shared stretch kept drawn, as a multiple of the proximity distance of the zoom, and `0` hides every shared stretch, [read more](https://github.com/cedricdelpoux/strava-sync/blob/main/packages/strava-declutter/docs/declutter.md#maxoverlapfactor). `filter` receives the activity as the `astro-loader-strava` collection stores it. `declutterDir` keeps the result between builds, [read how](https://github.com/cedricdelpoux/strava-sync/blob/main/packages/strava-declutter/docs/declutter.md#store) a new activity declutters in less than a second. `storeDir` is relative to the root of the Astro site. The loader reads the store that `astro-loader-strava` syncs, `.strava` by default.
 
 ### How it waits for the sync
 

@@ -37,6 +37,7 @@ const resolveSyncedStoreDir = (root, logger) => {
  * @param {(activity: any) => boolean} [options.filter] The activities to compare
  * @param {number} [options.minZoom]
  * @param {number} [options.maxZoom]
+ * @param {number} [options.maxOverlapFactor]
  * @param {string} [options.storeDir] Where the declutter is kept between builds, ".strava-declutter" by default
  * @returns {import("astro/loaders").Loader}
  */
@@ -59,6 +60,7 @@ export const stravaDeclutterLoader = (options = {}) => ({
       filter: options.filter,
       minZoom: options.minZoom,
       maxZoom: options.maxZoom,
+      maxOverlapFactor: options.maxOverlapFactor,
       logger,
     })
     const ids = new Set()

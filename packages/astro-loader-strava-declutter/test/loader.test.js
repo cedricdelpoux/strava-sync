@@ -77,9 +77,12 @@ test("declutters the activities of the store, normalized", async () => {
   await strava.writeActivity({id: 1, id_str: "1", athlete: {id: 7}})
   const filter = () => true
 
-  await stravaDeclutterLoader({filter, minZoom: 8, maxZoom: 14}).load(
-    createContext()
-  )
+  await stravaDeclutterLoader({
+    filter,
+    minZoom: 8,
+    maxZoom: 14,
+    maxOverlapFactor: 0,
+  }).load(createContext())
 
   expect(declutterActivities).toHaveBeenCalledWith(
     expect.objectContaining({
@@ -87,6 +90,7 @@ test("declutters the activities of the store, normalized", async () => {
       filter,
       minZoom: 8,
       maxZoom: 14,
+      maxOverlapFactor: 0,
     })
   )
 })

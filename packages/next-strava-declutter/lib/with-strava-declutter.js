@@ -19,7 +19,14 @@ const createLogger = () => ({
 
 let decluttering
 
-const declutter = async ({storeDir, filter, minZoom, maxZoom, logger}) => {
+const declutter = async ({
+  storeDir,
+  filter,
+  minZoom,
+  maxZoom,
+  maxOverlapFactor,
+  logger,
+}) => {
   const sync = globalThis[SYNC_KEY]
 
   if (!sync) {
@@ -38,6 +45,7 @@ const declutter = async ({storeDir, filter, minZoom, maxZoom, logger}) => {
     filter,
     minZoom,
     maxZoom,
+    maxOverlapFactor,
     logger,
   })
 }
@@ -51,6 +59,7 @@ const declutter = async ({storeDir, filter, minZoom, maxZoom, logger}) => {
  * @param {(activity: any) => boolean} [options.filter] The activities to compare
  * @param {number} [options.minZoom]
  * @param {number} [options.maxZoom]
+ * @param {number} [options.maxOverlapFactor]
  * @param {string} [options.storeDir] ".strava-declutter" by default
  * @param {{info: (message: string) => void, warn: (message: string) => void, error: (message: string) => void}} [options.logger]
  */
@@ -80,6 +89,7 @@ export const withStravaDeclutter = (nextConfig = {}, options = {}) => {
         filter: options.filter,
         minZoom: options.minZoom,
         maxZoom: options.maxZoom,
+        maxOverlapFactor: options.maxOverlapFactor,
         logger,
       })
     }
