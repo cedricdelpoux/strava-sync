@@ -1,5 +1,17 @@
 # next-strava-declutter
 
+## 1.1.0
+
+### Minor Changes
+
+- c677011: The new `maxOverlapFactor` option sets the longest stretch shared with an activity already drawn that stays drawn, as a multiple of the proximity distance of the zoom. A short shared stretch between two parts of an activity is kept so that its line is not cut into small pieces, and the default of `4` keeps the previous behavior. A lower value gives fewer doubled lines but more broken ones, and `0` hides every shared stretch. The command line has a matching `--max-overlap-factor` flag.
+
+### Patch Changes
+
+- 68bbda2: Parallel calls of the readers now share one read of the file. The cache was filled after the file was read, so a page calling `getActivityTiles` or `getDeclutter` for every activity at once read and parsed the file again for each call, and a large store ran out of memory.
+- Updated dependencies [c677011]
+  - strava-declutter@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
