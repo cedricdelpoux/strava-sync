@@ -39,6 +39,7 @@ export default [
       "packages/next-strava-tiles/**/*.js",
       "packages/astro-loader-strava/**/*.js",
       "packages/astro-loader-strava-declutter/**/*.js",
+      "packages/astro-loader-strava-match/**/*.js",
       "packages/astro-loader-strava-tiles/**/*.js",
     ],
     languageOptions: {

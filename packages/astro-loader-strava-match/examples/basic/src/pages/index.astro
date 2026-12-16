@@ -1,0 +1,36 @@
+---
+import {getCollection} from "astro:content"
+
+const activities = (await getCollection("activities")).sort(
+  (a, b) => b.data.start_date.getTime() - a.data.start_date.getTime()
+)
+const matches = new Map(
+  (await getCollection("matches")).map(({id, data}) => [id, data.geojson])
+)
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Match</title>
+  </head>
+  <body>
+    <h1>Match</h1>
+    <ul>
+      {
+        activities.map(({id, data}) => {
+          const geojson = matches.get(id)
+
+          return (
+            <li>
+              {data.name}:{" "}
+              {geojson
+                ? `${geojson.features.length} stretches`
+                : "no match"}
+            </li>
+          )
+        })
+      }
+    </ul>
+  </body>
+</html>
