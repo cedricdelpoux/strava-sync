@@ -1,0 +1,72 @@
+{
+  "name": "gatsby-strava-match",
+  "version": "0.0.0",
+  "description": "Gatsby plugin to snap your Strava activities onto the roads and paths they really used",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cedricdelpoux/strava-sync.git",
+    "directory": "packages/gatsby-strava-match"
+  },
+  "homepage": "https://github.com/cedricdelpoux/strava-sync/tree/main/packages/gatsby-strava-match#readme",
+  "bugs": {
+    "url": "https://github.com/cedricdelpoux/strava-sync/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/cedricdelpoux"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/cedricdelpoux"
+    },
+    {
+      "type": "thanks.dev",
+      "url": "https://thanks.dev/u/gh/cedricdelpoux"
+    },
+    {
+      "type": "paypal",
+      "url": "https://paypal.me/cedricdelpoux"
+    }
+  ],
+  "author": {
+    "name": "Cédric Delpoux",
+    "email": "cedric.delpoux@gmail.com",
+    "url": "https://cedricdelpoux.fr/en"
+  },
+  "license": "MIT",
+  "private": false,
+  "keywords": [
+    "gatsby",
+    "gatsby-plugin",
+    "strava",
+    "map",
+    "map-matching",
+    "openstreetmap"
+  ],
+  "main": "index.js",
+  "files": [
+    "gatsby-node.js",
+    "index.js",
+    "utils",
+    "docs"
+  ],
+  "dependencies": {
+    "strava-match": "^0.0.0"
+  },
+  "peerDependencies": {
+    "gatsby": ">=3.0.0",
+    "gatsby-source-strava": ">=4.3.0",
+    "strava-match-valhalla": "^0.0.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run --coverage",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "peerDependenciesMeta": {
+    "strava-match-valhalla": {
+      "optional": true
+    }
+  }
+}

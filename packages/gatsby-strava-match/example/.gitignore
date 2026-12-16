@@ -1,0 +1,7 @@
+.env
+.cache
+.strava
+.strava-match
+.strava-match-*
+node_modules
+public

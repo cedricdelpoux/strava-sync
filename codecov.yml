@@ -32,6 +32,9 @@ flag_management:
     - name: gatsby-strava-declutter
       paths:
         - packages/gatsby-strava-declutter/
+    - name: gatsby-strava-match
+      paths:
+        - packages/gatsby-strava-match/
     - name: gatsby-strava-tiles
       paths:
         - packages/gatsby-strava-tiles/
@@ -50,6 +53,15 @@ flag_management:
     - name: strava-declutter
       paths:
         - packages/strava-declutter/
+    - name: strava-match
+      paths:
+        - packages/strava-match/
+    - name: strava-match-valhalla
+      paths:
+        - packages/strava-match-valhalla/
+    - name: strava-match-osrm
+      paths:
+        - packages/strava-match-osrm/
     - name: strava-sync
       paths:
         - packages/strava-sync/

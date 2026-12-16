@@ -1,0 +1,34 @@
+{
+  "name": "gatsby-strava-match-example",
+  "private": true,
+  "scripts": {
+    "build": "NODE_OPTIONS=--no-deprecation gatsby build",
+    "clean": "gatsby clean",
+    "dev": "NODE_OPTIONS=--no-deprecation gatsby develop -p 8119",
+    "serve": "NODE_OPTIONS=--no-deprecation gatsby serve -p 8119",
+    "strava-token": "../../gatsby-source-strava/scripts/token.js",
+    "fetch-activity": "../../gatsby-source-strava/scripts/activity.js --streams latlng distance",
+    "sync-activities": "../../gatsby-source-strava/scripts/activities.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "gatsby": "5.16.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "eslint-plugin-react": "^7.37.2"
+  },
+  "allowScripts": {
+    "sharp": true,
+    "lmdb": false,
+    "@parcel/watcher": false,
+    "core-js": false,
+    "core-js-pure": false,
+    "es5-ext": false,
+    "gatsby": false,
+    "gatsby-cli": false,
+    "msgpackr-extract": false,
+    "fsevents": false
+  }
+}

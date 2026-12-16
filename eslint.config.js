@@ -28,6 +28,9 @@ export default [
     files: [
       "packages/strava-sync/**/*.js",
       "packages/strava-declutter/**/*.js",
+      "packages/strava-match/**/*.js",
+      "packages/strava-match-valhalla/**/*.js",
+      "packages/strava-match-osrm/**/*.js",
       "packages/strava-tiles/**/*.js",
       "packages/remark-strava/**/*.js",
       "packages/next-strava/**/*.js",

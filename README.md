@@ -37,6 +37,20 @@ Use Strava as a content source. This monorepo holds the packages that keep a loc
     <td valign="middle">Decluttered activities on map</td>
   </tr>
   <tr>
+    <td align="center" valign="middle"><a href="./packages/strava-match"><img align="texttop" src=".github/assets/icons/strava-match.svg" width="20" height="20" alt="strava-match"></a></td>
+    <td valign="middle"><a href="./packages/strava-match"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=strava-match&color=000605&logo=github&logoColor=white&labelColor=000605" alt="strava-match"></a></td>
+    <td valign="middle"><a href="https://www.npmjs.com/package/strava-match"><img align="texttop" src="https://img.shields.io/npm/v/strava-match.svg?style=flat-square" alt="npm"></a></td>
+    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/strava-match.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
+    <td valign="middle">Activities snapped onto roads</td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="./packages/strava-match-valhalla"><img align="texttop" src=".github/assets/icons/strava-match-valhalla.svg" width="38" height="20" alt="strava-match-valhalla"></a></td>
+    <td valign="middle"><a href="./packages/strava-match-valhalla"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=strava-match-valhalla&color=000605&logo=github&logoColor=white&labelColor=000605" alt="strava-match-valhalla"></a></td>
+    <td valign="middle"><a href="https://www.npmjs.com/package/strava-match-valhalla"><img align="texttop" src="https://img.shields.io/npm/v/strava-match-valhalla.svg?style=flat-square" alt="npm"></a></td>
+    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/strava-match-valhalla.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
+    <td valign="middle">Valhalla engine of strava-match</td>
+  </tr>
+  <tr>
     <td align="center" valign="middle"><a href="./packages/strava-tiles"><img align="texttop" src=".github/assets/icons/strava-tiles.svg" width="20" height="20" alt="strava-tiles"></a></td>
     <td valign="middle"><a href="./packages/strava-tiles"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=strava-tiles&color=000605&logo=github&logoColor=white&labelColor=000605" alt="strava-tiles"></a></td>
     <td valign="middle"><a href="https://www.npmjs.com/package/strava-tiles"><img align="texttop" src="https://img.shields.io/npm/v/strava-tiles.svg?style=flat-square" alt="npm"></a></td>
@@ -77,6 +91,13 @@ Use Strava as a content source. This monorepo holds the packages that keep a loc
     <td valign="middle"><a href="https://www.npmjs.com/package/gatsby-strava-declutter"><img align="texttop" src="https://img.shields.io/npm/v/gatsby-strava-declutter.svg?style=flat-square" alt="npm"></a></td>
     <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/gatsby-strava-declutter.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
     <td valign="middle">Gatsby decluttered map</td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="./packages/gatsby-strava-match"><img align="texttop" src=".github/assets/icons/gatsby-strava-match.svg" width="38" height="20" alt="gatsby-strava-match"></a></td>
+    <td valign="middle"><a href="./packages/gatsby-strava-match"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=gatsby-strava-match&color=000605&logo=github&logoColor=white&labelColor=000605" alt="gatsby-strava-match"></a></td>
+    <td valign="middle"><a href="https://www.npmjs.com/package/gatsby-strava-match"><img align="texttop" src="https://img.shields.io/npm/v/gatsby-strava-match.svg?style=flat-square" alt="npm"></a></td>
+    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/gatsby-strava-match.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
+    <td valign="middle">Gatsby activities snapped onto roads</td>
   </tr>
   <tr>
     <td align="center" valign="middle"><a href="./packages/next-strava-declutter"><img align="texttop" src=".github/assets/icons/next-strava-declutter.svg" width="38" height="20" alt="next-strava-declutter"></a></td>

@@ -60,6 +60,14 @@ jobs:
         if: matrix.node-version == 24
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          files: packages/gatsby-strava-match/coverage/lcov.info
+          flags: gatsby-strava-match
+          fail_ci_if_error: false
+
+      - uses: codecov/codecov-action@v7
+        if: matrix.node-version == 24
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
           files: packages/gatsby-strava-tiles/coverage/lcov.info
           flags: gatsby-strava-tiles
           fail_ci_if_error: false
@@ -70,6 +78,30 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: packages/strava-declutter/coverage/lcov.info
           flags: strava-declutter
+          fail_ci_if_error: false
+
+      - uses: codecov/codecov-action@v7
+        if: matrix.node-version == 24
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: packages/strava-match/coverage/lcov.info
+          flags: strava-match
+          fail_ci_if_error: false
+
+      - uses: codecov/codecov-action@v7
+        if: matrix.node-version == 24
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: packages/strava-match-valhalla/coverage/lcov.info
+          flags: strava-match-valhalla
+          fail_ci_if_error: false
+
+      - uses: codecov/codecov-action@v7
+        if: matrix.node-version == 24
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: packages/strava-match-osrm/coverage/lcov.info
+          flags: strava-match-osrm
           fail_ci_if_error: false
 
       - uses: codecov/codecov-action@v7
