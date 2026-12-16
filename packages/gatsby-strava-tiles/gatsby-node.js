@@ -78,6 +78,8 @@ exports.createSchemaCustomization = ({actions: {createTypes}}) => {
       cluster: [Tile]
       rest: [Tile]
       new: [Tile]
+      squareGain: [Tile]
+      clusterGain: [Tile]
       outlines: MonthlyTileOutlines
     }
 

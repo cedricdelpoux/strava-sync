@@ -68,14 +68,15 @@ const [trip] = getActivityImages({
 })
 ```
 
-Each result is `{ids, added, clustered, coverage}`, `ids` being the group's own
+Each result is `{ids, added, clustered, coverage, squareGain}`, `ids` being the group's own
 ids back:
 
-| Field       | What it is                                                                                |
-| ----------- | ----------------------------------------------------------------------------------------- |
-| `added`     | Tiles the group was the first to cover                                                    |
-| `clustered` | Tiles whose four neighbours all became covered across the group's span -- holes it closed |
-| `coverage`  | Every tile covered once the group is done                                                 |
+| Field        | What it is                                                                                |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| `added`      | Tiles the group was the first to cover                                                    |
+| `clustered`  | Tiles whose four neighbours all became covered across the group's span -- holes it closed |
+| `coverage`   | Every tile covered once the group is done                                                 |
+| `squareGain` | Tiles the max square gained during the group's span, empty for most groups                |
 
 Walking the whole history is what makes `added` and `clustered` mean anything:
 they describe the coverage **as of the group**, not today's. The list is sorted
@@ -120,6 +121,8 @@ coordinates: [day1.coordinates, day2.coordinates, day3.coordinates]
 | `added`         | `[]`               | Tiles drawn as new                                                                  |
 | `clustered`     | `[]`               | Tiles drawn as closed in                                                            |
 | `coverage`      | `[]`               | Tiles drawn as already covered                                                      |
+| `squareGain`    | `[]`               | Tiles drawn hatched when `hatchedSquare` is on                                      |
+| `hatchedSquare` | `false`            | Hatches `squareGain`, where the max square grew, under the track and the badges     |
 | `activityTiles` | from `coordinates` | What the image is framed on                                                         |
 | `size`          | `600 x 300`        | Output size in pixels                                                               |
 | `padding`       | `2`                | Tiles of context kept around the activity                                           |
@@ -170,7 +173,7 @@ area gets large.
 ```js
 style: {
   covered: "#2ca57e",
-  clustered: "#2563eb",
+  clustered: "#15803d", // hatches the holes the group closed
   added: "#f1c40f",
   track: "#ff00ff",
   background: "#e9e6e1", // only used when no `tileUrl` is given
@@ -178,10 +181,23 @@ style: {
   strokeOpacity: 1,
   strokeWidth: 1.5,
   trackWidth: 3,
-  badge: "#3b1d6e",      // the count badges
+  square: "#f97316",     // hatch and outline of the square gain
+  squareStripeWidth: 3,
+  squareStripeGap: 6,
+  squareOpacity: 0.9,
+  clusterStripeWidth: 2,
+  clusterStripeGap: 5,
+  clusterOpacity: 0.8,
+  badge: "#3b1d6e",      // the count badges, each with a square icon drawn like its layer
   badgeText: "#ffffff",
 }
 ```
+
+New tiles are solid, closed in tiles are hatched in `clustered` with stripes
+leaning one way, and the square gain is hatched in `square`, leaning the other
+way, with a solid outline. The badges follow: each one has a square icon, solid
+or hatched like its layer, and the square gain badge only shows when the square
+grew.
 
 ## Only drawing what you show
 

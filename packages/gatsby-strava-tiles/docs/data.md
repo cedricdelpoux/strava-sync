@@ -240,10 +240,12 @@ that month.
 `parts` has every field listed above -- `squareBorder`, `rowBorder` and
 `columnBorder` included -- plus:
 
-| Field      | Type   | What it is                                                  |
-| ---------- | ------ | ----------------------------------------------------------- |
-| `new`      | [Tile] | Tiles first covered during that specific month              |
-| `outlines` | Object | `square`, `cluster`, `rest` and `new` as outlines, as above |
+| Field         | Type   | What it is                                                    |
+| ------------- | ------ | ------------------------------------------------------------- |
+| `new`         | [Tile] | Tiles first covered during that specific month                |
+| `outlines`    | Object | `square`, `cluster`, `rest` and `new` as outlines, as above   |
+| `squareGain`  | [Tile] | Tiles the max square gained during that month, empty for most |
+| `clusterGain` | [Tile] | Tiles that joined the cluster during that month               |
 
 ## Example
 

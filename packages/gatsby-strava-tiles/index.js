@@ -22,6 +22,7 @@ const FUNCTION_NAMES = [
   "getMaxRow",
   "tilesToOutline",
   "getSquare",
+  "getGains",
   "getMonthly",
   "uniqueTiles",
   "distinctTiles",
