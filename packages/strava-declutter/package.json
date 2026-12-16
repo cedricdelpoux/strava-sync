@@ -1,6 +1,6 @@
 {
   "name": "strava-declutter",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Draw each road of your Strava activities only once on a map",
   "repository": {
     "type": "git",
