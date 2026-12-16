@@ -1,6 +1,6 @@
 {
   "name": "gatsby-strava-match",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Gatsby plugin to snap your Strava activities onto the roads and paths they really used",
   "repository": {
     "type": "git",
@@ -52,12 +52,12 @@
     "docs"
   ],
   "dependencies": {
-    "strava-match": "^0.0.0"
+    "strava-match": "^1.0.0"
   },
   "peerDependencies": {
     "gatsby": ">=3.0.0",
     "gatsby-source-strava": ">=4.3.0",
-    "strava-match-valhalla": "^0.0.0"
+    "strava-match-valhalla": "^1.0.0"
   },
   "scripts": {
     "lint": "eslint .",
