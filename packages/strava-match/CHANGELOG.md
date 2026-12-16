@@ -1,5 +1,11 @@
 # strava-match
 
+## 1.1.0
+
+### Minor Changes
+
+- Export `checkMatchOptions`, which the adapters use to validate their options.
+
 ## 1.0.0
 
 ### Major Changes
