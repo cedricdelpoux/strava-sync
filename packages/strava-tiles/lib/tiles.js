@@ -372,6 +372,15 @@ function getCluster(tiles) {
   return cluster
 }
 
+function getGains(before, after) {
+  return {
+    squareGain: getSquare(after).tiles.filter(
+      distinctTiles(getSquare(before).tiles)
+    ),
+    clusterGain: getCluster(after).filter(distinctTiles(getCluster(before))),
+  }
+}
+
 function getMonthly(tilesByMonth) {
   return Object.keys(tilesByMonth).reduce((acc, yearMonth) => {
     const {old: oldTiles, new: newTiles} = tilesByMonth[yearMonth]
@@ -384,6 +393,7 @@ function getMonthly(tilesByMonth) {
     const restTiles = allTiles.filter(
       distinctTiles([...square.tiles, ...cluster])
     )
+    const {squareGain, clusterGain} = getGains(oldTiles, allTiles)
 
     acc.push({
       yearMonth,
@@ -402,6 +412,8 @@ function getMonthly(tilesByMonth) {
         cluster: clusterTiles,
         rest: restTiles,
         new: newTiles,
+        squareGain,
+        clusterGain,
         outlines: {
           square: tilesToOutline(square.tiles),
           cluster: tilesToOutline(clusterTiles),
@@ -421,6 +433,7 @@ export {
   getMaxRow,
   tilesToOutline,
   getSquare,
+  getGains,
   getMonthly,
   uniqueTiles,
   distinctTiles,

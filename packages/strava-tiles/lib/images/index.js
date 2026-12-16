@@ -12,7 +12,7 @@ import {getSharp} from "./sharp.js"
 
 const STYLE = {
   covered: "#2ca57e",
-  clustered: "#2563eb",
+  clustered: "#15803d",
   added: "#f1c40f",
   track: "#ff00ff",
   // Only used when no map is drawn under the tiles
@@ -22,6 +22,13 @@ const STYLE = {
   strokeOpacity: 1,
   strokeWidth: 1.5,
   trackWidth: 3,
+  square: "#f97316",
+  squareStripeWidth: 3,
+  squareStripeGap: 6,
+  squareOpacity: 0.9,
+  clusterStripeWidth: 2,
+  clusterStripeGap: 5,
+  clusterOpacity: 0.8,
   // The count badges
   badge: "#3b1d6e",
   badgeText: "#ffffff",
@@ -53,6 +60,8 @@ async function renderActivityImage({
   added = [],
   clustered = [],
   coverage = [],
+  squareGain = [],
+  hatchedSquare = false,
   // Defaults to the tiles the track(s) run through
   activityTiles,
   size = SIZE,
@@ -96,18 +105,48 @@ async function renderActivityImage({
     distinctTiles([...addedInFrame, ...clusteredInFrame])
   )
 
+  const paintedInFrame = clipToFrame(background.frame, coverage).filter(
+    distinctTiles(addedInFrame)
+  )
+
+  const squareGainInFrame = hatchedSquare
+    ? clipToFrame(background.frame, squareGain)
+    : []
+
+  const clusterHatch = {
+    color: style.clustered,
+    angle: -45,
+    stripeWidth: style.clusterStripeWidth,
+    stripeGap: style.clusterStripeGap,
+    opacity: style.clusterOpacity,
+  }
+  const squareHatch = {
+    color: style.square,
+    angle: 45,
+    stripeWidth: style.squareStripeWidth,
+    stripeGap: style.squareStripeGap,
+    opacity: style.squareOpacity,
+  }
+
   const overlay = renderOverlay({
     // the frame the background was really cut on, so the two line up exactly
     frame: background.frame,
     size,
     layers: [
-      {tiles: toShapes(coveredInFrame, outlined), color: style.covered},
-      {tiles: toShapes(clusteredInFrame, outlined), color: style.clustered},
+      {tiles: toShapes(paintedInFrame, outlined), color: style.covered},
       {tiles: toShapes(addedInFrame, outlined), color: style.added},
     ],
     fillOpacity: style.fillOpacity,
     strokeOpacity: style.strokeOpacity,
     strokeWidth: style.strokeWidth,
+    hatchLayers: [
+      {...clusterHatch, tiles: toShapes(clusteredInFrame, outlined)},
+      {
+        ...squareHatch,
+        tiles: tilesToOutline(squareGainInFrame),
+        outline: true,
+      },
+    ],
     tracks,
     track: style.track,
     trackWidth: style.trackWidth,
@@ -115,8 +154,17 @@ async function renderActivityImage({
     badgeText: style.badgeText,
     // A tile both new and closed in counts as new only, like its colour
     counts: [
+      {
+        count: squareGainInFrame.length,
+        color: style.square,
+        hatch: squareHatch,
+      },
       {count: addedInFrame.length, color: style.added},
-      {count: clusteredInFrame.length, color: style.clustered},
+      {
+        count: clusteredInFrame.length,
+        color: style.clustered,
+        hatch: clusterHatch,
+      },
       {count: coveredInFrame.length, color: style.covered},
     ],
   })

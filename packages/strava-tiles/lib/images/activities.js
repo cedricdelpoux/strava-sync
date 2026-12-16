@@ -1,4 +1,4 @@
-import {getCluster, distinctTiles} from "../tiles.js"
+import {getGains} from "../tiles.js"
 
 // What each image in `groups` needs, from one walk of the whole history.
 // `activities` is `{id, start_date, tiles}` for every activity. A group is
@@ -43,14 +43,21 @@ function getActivityImages({activities, groups}) {
     const group = inProgress[groupIndex]
 
     // None of the group's ids matched an activity with tiles -- nothing to draw
-    if (!group) return {ids, added: [], clustered: [], coverage: []}
+    if (!group)
+      return {ids, added: [], clustered: [], coverage: [], squareGain: []}
 
-    // Tiles closed in during the group's span
-    const clustered = getCluster(group.after).filter(
-      distinctTiles(getCluster(group.before))
+    const {squareGain, clusterGain: clustered} = getGains(
+      group.before,
+      group.after
     )
 
-    return {ids, added: group.added, clustered, coverage: group.after}
+    return {
+      ids,
+      added: group.added,
+      clustered,
+      coverage: group.after,
+      squareGain,
+    }
   })
 }
 

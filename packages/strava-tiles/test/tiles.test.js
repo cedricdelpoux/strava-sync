@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest"
 
-import {getTileActivities} from "../lib/tiles.js"
+import {getMonthly, getTileActivities} from "../lib/tiles.js"
 
 const LAT = 43.6
 
@@ -29,5 +29,21 @@ describe("getTileActivities", () => {
     walkTiles.forEach((tile) => {
       expect(tileActivities[tile].includes("ride")).toBe(true)
     })
+  })
+})
+
+describe("getMonthly", () => {
+  it("returns the square and cluster gains of the month", () => {
+    const old = [{x: 0, y: 0}]
+    const added = [
+      {x: 1, y: 0},
+      {x: 0, y: 1},
+      {x: 1, y: 1},
+    ]
+
+    const [month] = getMonthly({"2024-02": {old, new: added}})
+
+    expect(month.parts.squareGain).toHaveLength(3)
+    expect(month.parts.clusterGain).toEqual([])
   })
 })
