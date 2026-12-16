@@ -11,10 +11,12 @@ const declutterSource = fs.readFileSync(
   "utf8"
 )
 
-const getDigest = (minZoom, maxZoom) =>
+const getDigest = (minZoom, maxZoom, maxOverlapFactor) =>
   crypto
     .createHash("sha256")
-    .update(JSON.stringify([declutterSource, minZoom, maxZoom]))
+    .update(
+      JSON.stringify([declutterSource, minZoom, maxZoom, maxOverlapFactor])
+    )
     .digest("hex")
 
 const hasTrack = ({coordinates}) => coordinates && coordinates.length > 1
@@ -43,6 +45,7 @@ const hasTrack = ({coordinates}) => coordinates && coordinates.length > 1
  * @param {(activity: any) => boolean} [options.filter]
  * @param {number} [options.minZoom]
  * @param {number} [options.maxZoom]
+ * @param {number} [options.maxOverlapFactor]
  * @param {import("./logger.js").Logger} [options.logger]
  * @returns {Promise<{results: Map<string | number, DeclutterResult>, shownCount: number, hiddenCount: number, declutteredCount: number}>}
  */
@@ -52,16 +55,17 @@ export const declutterActivities = async ({
   filter = () => true,
   minZoom,
   maxZoom,
+  maxOverlapFactor,
   logger = silentLogger,
 }) => {
   const compared = activities.filter(
     (activity) => hasTrack(activity) && filter(activity)
   )
-  const digest = getDigest(minZoom, maxZoom)
+  const digest = getDigest(minZoom, maxZoom, maxOverlapFactor)
   const previous = store ? await store.read(digest) : null
   const {results, entries, reused} = declutterWithState(
     compared,
-    {minZoom, maxZoom},
+    {minZoom, maxZoom, maxOverlapFactor},
     previous
   )
 

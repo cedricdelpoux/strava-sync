@@ -19,10 +19,12 @@ Options:
   --out <path>       Output file, declutter.json by default
   --min-zoom <n>     The lowest zoom generalized, 6 by default
   --max-zoom <n>     The highest zoom generalized, 12 by default
+  --max-overlap-factor <n>
+                     The longest shared stretch kept drawn, in proximity distances, 4 by default
   --help             Show this message
 `
 
-const parseZoom = (value) => (value === undefined ? undefined : Number(value))
+const parseNumber = (value) => (value === undefined ? undefined : Number(value))
 
 export const runCli = async (argv, {logger = consoleLogger} = {}) => {
   const {values} = parseArgs({
@@ -33,6 +35,7 @@ export const runCli = async (argv, {logger = consoleLogger} = {}) => {
       out: {type: "string", default: "declutter.json"},
       "min-zoom": {type: "string"},
       "max-zoom": {type: "string"},
+      "max-overlap-factor": {type: "string"},
       help: {type: "boolean"},
     },
   })
@@ -45,8 +48,9 @@ export const runCli = async (argv, {logger = consoleLogger} = {}) => {
   const {results} = await declutterActivities({
     activities,
     store: createDeclutterStore({dir: path.resolve(values.cache)}),
-    minZoom: parseZoom(values["min-zoom"]),
-    maxZoom: parseZoom(values["max-zoom"]),
+    minZoom: parseNumber(values["min-zoom"]),
+    maxZoom: parseNumber(values["max-zoom"]),
+    maxOverlapFactor: parseNumber(values["max-overlap-factor"]),
     logger,
   })
 

@@ -27,11 +27,12 @@ kept between builds, and a new activity takes less than a second. See
 
 ## Options
 
-| Option    | Default | What it is                                                           |
-| --------- | ------- | -------------------------------------------------------------------- |
-| `filter`  | all     | `(activity) => boolean`, the activities to compare                   |
-| `minZoom` | `6`     | The lowest zoom generalized, the lower ones draw its lines           |
-| `maxZoom` | `12`    | The highest zoom generalized, the full tracks show from the next one |
+| Option             | Default | What it is                                                                   |
+| ------------------ | ------- | ---------------------------------------------------------------------------- |
+| `filter`           | all     | `(activity) => boolean`, the activities to compare                           |
+| `minZoom`          | `6`     | The lowest zoom generalized, the lower ones draw its lines                   |
+| `maxZoom`          | `12`    | The highest zoom generalized, the full tracks show from the next one         |
+| `maxOverlapFactor` | `4`     | The longest stretch shared with a drawn activity that stays drawn, see below |
 
 Only activities with at least two points are ever compared. An activity left
 out by `filter` gets no result.
@@ -42,6 +43,17 @@ Each zoom from `maxZoom` down to `minZoom` is generalized, cut again from the
 one above. Below `minZoom`, the map draws the lines of `minZoom`, which get
 denser as you zoom out. A lower `minZoom` keeps the same density further out,
 at the cost of gaps: a few pixels at such zooms are kilometers of track.
+
+### `maxOverlapFactor`
+
+A short stretch shared with an activity already drawn, between two parts of
+its own, stays drawn, so that the line is not cut into small pieces. The
+option is the longest such stretch, as a multiple of the proximity distance of
+the zoom: at least 40 m, and 1.5 pixels at that zoom. With the default `4`, a
+shared stretch shorter than 160 m stays drawn when zoomed in. A higher value
+keeps longer stretches, with more doubled lines but fewer broken ones. `0`
+hides every shared stretch, with the fewest doubled lines and the most broken
+ones.
 
 ### Which activity draws a road
 
@@ -105,8 +117,8 @@ less than a second. An activity changed or added a year back declutters again
 everything after it. Removing a hidden activity declutters nothing again.
 
 `filter` picking other activities works the same way. Changing `minZoom`,
-`maxZoom` or the declutter itself, with a new version of the package,
-declutters every activity again.
+`maxZoom`, `maxOverlapFactor` or the declutter itself, with a new version of
+the package, declutters every activity again.
 
 ## Full tracks
 

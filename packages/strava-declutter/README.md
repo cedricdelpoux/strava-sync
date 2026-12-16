@@ -60,6 +60,7 @@ const {results} = await declutterActivities({
   filter: (activity) => activity.visibility === "everyone",
   minZoom: 6,
   maxZoom: 12,
+  maxOverlapFactor: 4,
   logger: consoleLogger,
 })
 
@@ -68,13 +69,13 @@ results.get(activities[0].id) // {hidden, reason, parts, stubs}
 
 An activity is any object with an `id`, a `start_date` and `coordinates`, a list of `[lng, lat]` points, which is what `strava-sync` stores.
 
-| Function                                            | What it does                                                                                                              |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `declutterActivities({activities, ...})`            | Declutters the activities with a track, reusing the store. Returns `{results, shownCount, hiddenCount, declutteredCount}` |
-| `createDeclutterStore({dir})`                       | The files that keep the result between runs                                                                               |
-| `declutter(activities, {minZoom, maxZoom})`         | The same without a store or a filter, returns the `results` map                                                           |
-| `declutterWithState(activities, options, previous)` | `{results, entries, reused}`, to keep the state yourself                                                                  |
-| `simplify(coordinates, tolerance)`                  | A full track with a few hundred points instead of thousands                                                               |
+| Function                                                      | What it does                                                                                                              |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `declutterActivities({activities, ...})`                      | Declutters the activities with a track, reusing the store. Returns `{results, shownCount, hiddenCount, declutteredCount}` |
+| `createDeclutterStore({dir})`                                 | The files that keep the result between runs                                                                               |
+| `declutter(activities, {minZoom, maxZoom, maxOverlapFactor})` | The same without a store or a filter, returns the `results` map                                                           |
+| `declutterWithState(activities, options, previous)`           | `{results, entries, reused}`, to keep the state yourself                                                                  |
+| `simplify(coordinates, tolerance)`                            | A full track with a few hundred points instead of thousands                                                               |
 
 Every function that logs takes a `logger` with `info`, `warn` and `error` methods. Nothing is logged by default, `consoleLogger` prints to the console.
 

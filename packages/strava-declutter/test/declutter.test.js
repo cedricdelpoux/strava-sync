@@ -123,6 +123,45 @@ describe("declutter, out and back", () => {
   })
 })
 
+describe("declutter, maxOverlapFactor", () => {
+  // Leaves the walk's road for ~100 m, between two stretches of its own
+  const crossing = {
+    id: "crossing",
+    start_date: "2024-03-05T08:00:00Z",
+    coordinates: [
+      [1.404, LAT + 0.01],
+      [1.404, LAT],
+      [1.4052, LAT],
+      [1.4052, LAT + 0.01],
+    ],
+  }
+  const lineCount = (options) =>
+    linesAt(
+      new Map([
+        ["crossing", declutter([walk, crossing], options).get("crossing")],
+      ]),
+      16
+    ).length
+
+  it("keeps a short shared stretch drawn by default", () => {
+    expect(lineCount()).toBe(1)
+    expect(lineCount({maxOverlapFactor: 4})).toBe(1)
+  })
+
+  it("hides every shared stretch with 0", () => {
+    expect(lineCount({maxOverlapFactor: 0})).toBe(2)
+  })
+
+  it.each([-1, NaN, Infinity, "4"])(
+    "rejects a `maxOverlapFactor` of %s",
+    (value) => {
+      expect(() => declutter([walk], {maxOverlapFactor: value})).toThrow(
+        /maxOverlapFactor/
+      )
+    }
+  )
+})
+
 describe("declutter, no gap", () => {
   const METERS_PER_DEGREE = 111320
   const toMeters = ([lng, lat]) => [

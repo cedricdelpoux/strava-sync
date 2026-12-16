@@ -5,7 +5,7 @@ const NEAR_METERS = 40 // Wider than GPS drift, narrower than two parallel roads
 const JOIN_REACH_FACTOR = 3
 const MIN_DETOUR_FACTOR = 2
 const BUMP_FACTOR = 1
-const MIN_SHARED_STRETCH_FACTOR = 4
+const DEFAULT_MAX_OVERLAP_FACTOR = 4
 const SELF_GAP_FACTOR = 2 // Along a track, passes closer are its own neighbours
 const DEFAULT_MIN_ZOOM = 6
 const DEFAULT_MAX_ZOOM = 12
@@ -154,7 +154,7 @@ function mergeRuns(runs) {
 // A short new stretch between two drawn roads is a detour, and a short shared
 // one a crossing: both are absorbed by their neighbours
 /** @returns {[number, number][]} */
-function getKeptRanges(points, covered, [start, end], near) {
+function getKeptRanges(points, covered, [start, end], near, maxOverlapFactor) {
   let runs = getRuns(points, covered, start, end)
 
   if (runs.every((run) => !run.covered)) return [[start, end]]
@@ -174,7 +174,7 @@ function getKeptRanges(points, covered, [start, end], near) {
       run.covered &&
       i > 0 &&
       i < runs.length - 1 &&
-      run.length < MIN_SHARED_STRETCH_FACTOR * near
+      run.length < maxOverlapFactor * near
         ? {...run, covered: false}
         : run
     )
@@ -198,7 +198,12 @@ function getCumulativeDistances(points) {
 // track to where it meets the line, and is joined to it there. With
 // `dropBumps`, small pieces and pieces close to a line all along are left out.
 /** @param {Piece[]} pieces */
-function cutPieces(track, pieces, trace, {near, every = 1, dropBumps = false}) {
+function cutPieces(
+  track,
+  pieces,
+  trace,
+  {near, maxOverlapFactor, every = 1, dropBumps = false}
+) {
   const {points, cumulative} = track
   const covered = new Uint8Array(points.length).fill(1)
   const self = createTrace(near)
@@ -302,7 +307,7 @@ function cutPieces(track, pieces, trace, {near, every = 1, dropBumps = false}) {
   }
 
   return pieces.flatMap(({range, join}) =>
-    getKeptRanges(points, covered, range, near)
+    getKeptRanges(points, covered, range, near, maxOverlapFactor)
       .filter((kept) => !(dropBumps && isBump(kept)))
       .map(([start, end]) => {
         const before = start === range[0] ? null : meet(start, -1, range)
@@ -467,7 +472,7 @@ function addToZoomTrace({trace, every}, {activity, points}, ranges) {
   })
 }
 
-function generalizeTracks(tracks, piecesOf, zoom, zoomTrace) {
+function generalizeTracks(tracks, piecesOf, zoom, zoomTrace, maxOverlapFactor) {
   const {trace, every} = zoomTrace
 
   return new Map(
@@ -479,6 +484,7 @@ function generalizeTracks(tracks, piecesOf, zoom, zoomTrace) {
       )
       const pieces = cutPieces(track, piecesOf.get(track), trace, {
         near,
+        maxOverlapFactor,
         every,
         dropBumps: true,
       })
@@ -645,10 +651,15 @@ export function declutter(activities, options) {
   return declutterWithState(activities, options).results
 }
 
-// `previous`: the `entries` and `results` of an earlier call with the same zooms
+// `previous`: the `entries` and `results` of an earlier call with the same
+// zooms and maxOverlapFactor
 export function declutterWithState(
   activities,
-  {minZoom = DEFAULT_MIN_ZOOM, maxZoom = DEFAULT_MAX_ZOOM} = {},
+  {
+    minZoom = DEFAULT_MIN_ZOOM,
+    maxZoom = DEFAULT_MAX_ZOOM,
+    maxOverlapFactor = DEFAULT_MAX_OVERLAP_FACTOR,
+  } = {},
   previous = null
 ) {
   if (
@@ -659,6 +670,12 @@ export function declutterWithState(
   ) {
     throw new Error(
       `Invalid declutter zooms ${minZoom} to ${maxZoom}, expected integers with 0 <= minZoom <= maxZoom`
+    )
+  }
+
+  if (!Number.isFinite(maxOverlapFactor) || maxOverlapFactor < 0) {
+    throw new Error(
+      `Invalid declutter maxOverlapFactor ${maxOverlapFactor}, expected a number >= 0`
     )
   }
 
@@ -727,7 +744,10 @@ export function declutterWithState(
       range: [0, track.points.length - 1],
       join: {},
     })
-    const pieces = cutPieces(track, [whole], trace, {near: NEAR_METERS})
+    const pieces = cutPieces(track, [whole], trace, {
+      near: NEAR_METERS,
+      maxOverlapFactor,
+    })
 
     if (pieces.length === 0) {
       hidden.add(activity)
@@ -755,7 +775,8 @@ export function declutterWithState(
         drawn,
         z === 0 ? piecesOf : piecesByZoom[z - 1],
         zoom,
-        zoomTraces[z]
+        zoomTraces[z],
+        maxOverlapFactor
       )
     )
   })
