@@ -57,6 +57,7 @@
   "peerDependencies": {
     "gatsby": ">=3.0.0",
     "gatsby-source-strava": ">=4.3.0",
+    "strava-match-osrm": "^1.0.0",
     "strava-match-valhalla": "^1.0.0"
   },
   "scripts": {
@@ -65,6 +66,9 @@
     "prepublishOnly": "npm run lint && npm test"
   },
   "peerDependenciesMeta": {
+    "strava-match-osrm": {
+      "optional": true
+    },
     "strava-match-valhalla": {
       "optional": true
     }

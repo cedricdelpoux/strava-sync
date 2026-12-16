@@ -93,7 +93,7 @@ Virtual rides and activities without a track are skipped.
 | `minOutAndBackLength` | `10`                | An out-and-back that the GPS enters for less than this many meters is dropped                                                                                              |
 | `storeDir`            | `".strava-match"`   | Where the result is kept between builds, only the new or changed activities are sent to the engine                                                                         |
 
-The options of `strava-match-valhalla` are `url`, a Valhalla server running on your machine, and `python`, the Python with `pyvalhalla`:
+`strava-match-osrm` is the other engine: pure npm, without Python, with `engine: "osrm"`. The options of `strava-match-valhalla` are `url`, a Valhalla server running on your machine, and `python`, the Python with `pyvalhalla`:
 
 ```js
 {
