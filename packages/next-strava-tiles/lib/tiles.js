@@ -24,9 +24,12 @@ const readTiles = async (paths) => {
   }
 
   if (cache.get(file)?.modified !== modified) {
-    cache.set(file, {
-      modified,
-      tiles: JSON.parse(await readFile(file, "utf8")),
+    // The promise is cached, so parallel callers share one read
+    const tiles = readFile(file, "utf8").then(JSON.parse)
+
+    cache.set(file, {modified, tiles})
+    tiles.catch(() => {
+      if (cache.get(file)?.tiles === tiles) cache.delete(file)
     })
   }
 

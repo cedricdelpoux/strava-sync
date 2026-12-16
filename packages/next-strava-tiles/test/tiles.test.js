@@ -1,8 +1,14 @@
-import {mkdir, mkdtemp, rm, writeFile} from "node:fs/promises"
+import {mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises"
 import {tmpdir} from "node:os"
 import {join} from "node:path"
 
-import {afterEach, beforeEach, expect, test} from "vitest"
+import {afterEach, beforeEach, expect, test, vi} from "vitest"
+
+vi.mock("node:fs/promises", async (importOriginal) => {
+  const original = await importOriginal()
+
+  return {...original, readFile: vi.fn(original.readFile)}
+})
 
 import {getActivityTiles, getAthleteTiles, getRouteTiles} from "../lib/tiles.js"
 
@@ -86,4 +92,23 @@ test("fails on a file that is not readable", async () => {
   await writeFile(join(storeDir, "tiles.json"), "{")
 
   await expect(getAthleteTiles(paths())).rejects.toThrow()
+})
+
+test("shares one read between parallel calls", async () => {
+  await write(tiles)
+  vi.mocked(readFile).mockClear()
+
+  await Promise.all(
+    Array.from({length: 50}, () => getActivityTiles("1", paths()))
+  )
+
+  expect(readFile).toHaveBeenCalledTimes(1)
+})
+
+test("reads again after a failed read", async () => {
+  await write(tiles)
+  vi.mocked(readFile).mockRejectedValueOnce(new Error("busy"))
+
+  await expect(getActivityTiles("1", paths())).rejects.toThrow("busy")
+  expect(await getActivityTiles("1", paths())).toEqual([{x: 1, y: 2}])
 })

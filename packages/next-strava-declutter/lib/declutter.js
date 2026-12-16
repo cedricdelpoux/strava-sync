@@ -28,9 +28,15 @@ const readResults = async (paths) => {
   }
 
   if (cache.get(file)?.modified !== modified) {
-    const results = new Map(JSON.parse(await readFile(file, "utf8")))
+    // The promise is cached, so parallel callers share one read
+    const results = readFile(file, "utf8").then(
+      (content) => new Map(JSON.parse(content))
+    )
 
     cache.set(file, {modified, results})
+    results.catch(() => {
+      if (cache.get(file)?.results === results) cache.delete(file)
+    })
   }
 
   return cache.get(file).results
