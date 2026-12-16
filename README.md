@@ -51,6 +51,13 @@ Use Strava as a content source. This monorepo holds the packages that keep a loc
     <td valign="middle">Valhalla engine of strava-match</td>
   </tr>
   <tr>
+    <td align="center" valign="middle"><a href="./packages/strava-match-osrm"><img align="texttop" src=".github/assets/icons/strava-match-osrm.svg" width="38" height="20" alt="strava-match-osrm"></a></td>
+    <td valign="middle"><a href="./packages/strava-match-osrm"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=strava-match-osrm&color=000605&logo=github&logoColor=white&labelColor=000605" alt="strava-match-osrm"></a></td>
+    <td valign="middle"><a href="https://www.npmjs.com/package/strava-match-osrm"><img align="texttop" src="https://img.shields.io/npm/v/strava-match-osrm.svg?style=flat-square" alt="npm"></a></td>
+    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/strava-match-osrm.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
+    <td valign="middle">OSRM engine of strava-match</td>
+  </tr>
+  <tr>
     <td align="center" valign="middle"><a href="./packages/strava-tiles"><img align="texttop" src=".github/assets/icons/strava-tiles.svg" width="20" height="20" alt="strava-tiles"></a></td>
     <td valign="middle"><a href="./packages/strava-tiles"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=strava-tiles&color=000605&logo=github&logoColor=white&labelColor=000605" alt="strava-tiles"></a></td>
     <td valign="middle"><a href="https://www.npmjs.com/package/strava-tiles"><img align="texttop" src="https://img.shields.io/npm/v/strava-tiles.svg?style=flat-square" alt="npm"></a></td>
