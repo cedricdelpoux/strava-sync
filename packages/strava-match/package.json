@@ -1,6 +1,6 @@
 {
   "name": "strava-match",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Snap your Strava activities onto the OpenStreetMap roads and paths they really used",
   "repository": {
     "type": "git",
