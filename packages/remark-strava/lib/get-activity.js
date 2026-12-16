@@ -1,6 +1,6 @@
 import path from "node:path"
 
-import {createClient, createFileStore, getActivityDetails} from "strava-sync"
+import {createClient, createFileStore, fetchActivity} from "strava-sync"
 
 import {createLimiter} from "./create-limiter.js"
 
@@ -96,7 +96,16 @@ export const getActivity = async ({id, options, cache, logger}) => {
     )
   }
 
-  const activity = await session.limit(() => getActivityDetails({client, id}))
+  // A stored summary is refreshed, otherwise fetchActivity would keep it
+  const activity = await session.limit(() =>
+    fetchActivity({
+      client,
+      store: session.store,
+      id,
+      details: {},
+      refresh: Boolean(stored),
+    })
+  )
 
   await activityCache.set(cacheKey, activity)
 

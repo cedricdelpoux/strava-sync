@@ -112,7 +112,7 @@ unified()
 ```
 
 - `render` always receives a detailed activity, the shape of `GET /activities/{id}` (`calories`, `photos.primary.urls`...). The activity is read from the `storeDir` folder first, so an activity already stored with its details (`resource_state` 3) makes no request.
-- The API is called, with `strava-sync`, for an activity that is missing from the store or that the store only holds as a summary of the list (`resource_state` 2). It needs `stravaClientId`, `stravaClientSecret` and `stravaToken`. Up to 4 requests run at once, and the activity is kept in the `cache`, so a build fetches it once.
+- The API is called, with `strava-sync`, for an activity that is missing from the store or that the store only holds as a summary of the list (`resource_state` 2). It needs `stravaClientId`, `stravaClientSecret` and `stravaToken`. Up to 4 requests run at once, and the detailed activity is written to the `storeDir` folder, so the next build reads it from there and makes no request. The `cache` only avoids fetching it twice during a build.
 - Without the token options, a summary of the store is passed to `render` as it is, with one warning, and a missing activity stays a link.
 - When `gatsby-source-strava` stores the list of photos, `photos` is that list and the summary is under `photos_summary`. `render` gets the shape of the API, with the summary back under `photos`.
 - Generate the token with `npx strava-sync token`, see the [strava-sync](https://github.com/cedricdelpoux/strava-sync/tree/main/packages/strava-sync) documentation.

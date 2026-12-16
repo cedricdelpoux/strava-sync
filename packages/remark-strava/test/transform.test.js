@@ -457,6 +457,27 @@ describe("render mode with a summary in the store", () => {
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
+  it("writes the fetched details to the store and reads them next time", async () => {
+    storeDir = await createStoreDir({id: 123, name: "Ride", resource_state: 2})
+    const fetch = stubFetch({123: detail})
+    const options = {render: renderPhoto, storeDir, ...tokenOptions}
+
+    await run(createTree(createLinkParagraph(ACTIVITY_URL)), options)
+
+    const stored = JSON.parse(
+      await fs.readFile(path.join(storeDir, "activities", "123.json"), "utf8")
+    )
+
+    expect(stored).toMatchObject({name: "Detailed ride", resource_state: 3})
+
+    const tree = createTree(createLinkParagraph(ACTIVITY_URL))
+
+    await run(tree, options)
+
+    expect(tree.children[0].value).toContain("Detailed ride")
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
   it("gives the photos in the shape of the API", async () => {
     storeDir = await createStoreDir({
       ...detail,
