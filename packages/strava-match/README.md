@@ -88,6 +88,7 @@ The result is an ordered FeatureCollection of LineStrings, joined end to end wit
 | `cleanSpikes(points, distances)`                       | The indexes of the points `{kept, removed}` once the GPS spikes are gone                                            |
 | `trimOutAndBacks(edges, gps, {minOutAndBackLength})`   | Cuts every out-and-back of a matched path to where the GPS really went                                              |
 | `fallBackToGps(edges, points, matchedPoints, options)` | Draws the GPS where the match cannot be trusted, returns the FeatureCollection                                      |
+| `checkMatchOptions(options)`                           | For the adapters: throws when `engine`, `engineOptions`, `filter`, `storeDir` or a threshold has the wrong type     |
 | `getTrailKind(tags)`                                   | The `{kind, isPrivate}` of an OpenStreetMap way from its tags                                                       |
 | `prepareOsm({pbf, bbox, dir, logger})`                 | For the engines: filters the OpenStreetMap data and writes the way tags, needs `osmium`                             |
 
