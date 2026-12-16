@@ -1,6 +1,6 @@
 {
   "name": "astro-loader-strava-declutter",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Astro content loader to draw each road of your Strava activities only once on a map",
   "repository": {
     "type": "git",
@@ -65,7 +65,7 @@
     "astro": "^5.0.0 || ^6.0.0 || ^7.0.0"
   },
   "dependencies": {
-    "strava-declutter": "^1.1.0",
+    "strava-declutter": "^1.2.0",
     "strava-sync": "^1.1.0"
   },
   "devDependencies": {
