@@ -1,5 +1,13 @@
 # next-strava-match
 
+## 1.0.1
+
+### Patch Changes
+
+- 4545ac1: The detail of each activity that cannot be matched is now printed when the `DEBUG` environment variable is set. Without it, these activities are only reported as a single warning.
+- Updated dependencies [1c5968b]
+  - strava-match@1.1.1
+
 ## 1.0.0
 
 ### Major Changes
