@@ -231,8 +231,13 @@ describe("matchActivities", () => {
     expect(engine.match).toHaveBeenCalledTimes(2)
   })
 
-  it("logs an engine error, counts it and goes on", async () => {
-    const logger = {info: vi.fn(), warn: vi.fn(), error: vi.fn()}
+  it("warns once about the activities not matched, and goes on", async () => {
+    const logger = {
+      info: vi.fn(),
+      warn: vi.fn(),
+      error: vi.fn(),
+      debug: vi.fn(),
+    }
 
     engine.match.mockRejectedValueOnce(new Error("no route"))
 
@@ -245,9 +250,47 @@ describe("matchActivities", () => {
     expect(failedCount).toBe(1)
     expect(matchedCount).toBe(1)
     expect([...results.keys()]).toEqual([2])
-    expect(logger.error).toHaveBeenCalledWith(
+    expect(logger.error).not.toHaveBeenCalled()
+    expect(logger.warn).toHaveBeenCalledWith(
+      "1 activity not matched, kept as GPS: 1"
+    )
+    expect(logger.debug).toHaveBeenCalledWith(
       "Activity 1 not matched: no route"
     )
+  })
+
+  it("logs an error when no activity is matched at all", async () => {
+    const logger = {info: vi.fn(), warn: vi.fn(), error: vi.fn()}
+
+    engine.match.mockRejectedValue(new Error("no data"))
+    await matchActivities({activities: activities(), engine, logger})
+
+    expect(logger.error).toHaveBeenCalledWith(
+      "2 activities not matched, kept as GPS: 1, 2"
+    )
+    expect(logger.warn).not.toHaveBeenCalled()
+  })
+
+  it("shares the cache between a strava-sync store and Gatsby nodes", async () => {
+    const store = createMatchStore({dir: path.join(dir, "store")})
+    const asNode = (activity) => ({...activity, id: String(activity.id)})
+
+    await matchActivities({activities: activities(), engine, store})
+    engine.match.mockClear()
+
+    const {reusedCount, matchedCount} = await matchActivities({
+      activities: activities().map(asNode),
+      engine,
+      store,
+    })
+    const {entries} = JSON.parse(
+      await fs.readFile(path.join(dir, "store", "state.json"), "utf8")
+    )
+
+    expect(engine.match).not.toHaveBeenCalled()
+    expect(matchedCount).toBe(0)
+    expect(reusedCount).toBe(2)
+    expect(Object.keys(entries)).toEqual(["1", "2"])
   })
 
   it("forgets the activities that are gone from the store", async () => {

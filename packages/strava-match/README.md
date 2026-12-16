@@ -92,7 +92,7 @@ The result is an ordered FeatureCollection of LineStrings, joined end to end wit
 | `getTrailKind(tags)`                                   | The `{kind, isPrivate}` of an OpenStreetMap way from its tags                                                       |
 | `prepareOsm({pbf, bbox, dir, logger})`                 | For the engines: filters the OpenStreetMap data and writes the way tags, needs `osmium`                             |
 
-Every function that logs takes a `logger` with `info`, `warn` and `error` methods. Nothing is logged by default, `consoleLogger` prints to the console. An engine error on one activity is logged and counted in `failedCount`, it does not stop the others.
+Every function that logs takes a `logger` with `info`, `warn` and `error` methods, and an optional `debug`. Nothing is logged by default, `consoleLogger` prints to the console. An engine error on one activity is counted in `failedCount`, it does not stop the others: the activities not matched keep their GPS and are reported as one warning, with the detail of each at the `debug` level.
 
 ## Options
 

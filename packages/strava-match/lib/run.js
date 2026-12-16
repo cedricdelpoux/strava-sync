@@ -19,6 +19,8 @@ const pipelineSource = fs
   .map((file) => fs.readFileSync(new URL(file, import.meta.url), "utf8"))
   .join("\n")
 
+const MAX_LISTED_FAILURES = 5
+
 const hash = (value) =>
   crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex")
 
@@ -68,11 +70,19 @@ export const matchActivities = async ({
   }
   const digest = getDigest(engine, thresholds)
   const previousRun = store ? await store.read(digest) : null
+  // The ids are numbers in a strava-sync store but strings in Gatsby nodes
+  const previousResults = new Map(
+    [...(previousRun?.results ?? [])].map(([id, result]) => [
+      String(id),
+      result,
+    ])
+  )
   const results = new Map()
   const entries = {}
   let matchedCount = 0
   let reusedCount = 0
   let failedCount = 0
+  const failedIds = []
 
   for (const activity of activities) {
     const track = getTrack(activity)
@@ -81,7 +91,7 @@ export const matchActivities = async ({
     if (!track || !profile || !filter(activity)) continue
 
     const trackHash = hash([profile, track, getDistances(activity)])
-    const previousResult = previousRun?.results.get(activity.id)
+    const previousResult = previousResults.get(String(activity.id))
 
     if (previousResult && previousRun.entries[activity.id] === trackHash) {
       results.set(activity.id, previousResult)
@@ -98,7 +108,8 @@ export const matchActivities = async ({
       entries[activity.id] = trackHash
       matchedCount++
     } catch (error) {
-      logger.error(`Activity ${activity.id} not matched: ${error.message}`)
+      logger.debug?.(`Activity ${activity.id} not matched: ${error.message}`)
+      failedIds.push(activity.id)
       failedCount++
     }
   }
@@ -108,6 +119,17 @@ export const matchActivities = async ({
 
   if (store && hasChanged) {
     await store.write(digest, {entries, results})
+  }
+
+  if (failedCount > 0) {
+    const shown = failedIds.slice(0, MAX_LISTED_FAILURES).join(", ")
+    const more = failedCount > MAX_LISTED_FAILURES ? ", ..." : ""
+
+    const isEngineFailing = matchedCount + reusedCount === 0
+    const log = isEngineFailing ? logger.error : logger.warn
+    const noun = failedCount === 1 ? "activity" : "activities"
+
+    log(`${failedCount} ${noun} not matched, kept as GPS: ${shown}${more}`)
   }
 
   logger.info(
