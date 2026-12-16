@@ -1,5 +1,13 @@
 # gatsby-strava-match
 
+## 1.0.2
+
+### Patch Changes
+
+- 1c5968b: The cache of the matches is now shared between the command line and the Gatsby plugin. The ids of the activities are numbers in a strava-sync store and strings in Gatsby nodes, so the plugin never found the results the command line had written and matched every activity again. The activities that cannot be matched are also expected, since they keep their GPS: they are now reported as a single warning listing the first ids, and the detail of each one is only logged at the verbose level in Gatsby.
+- Updated dependencies [1c5968b]
+  - strava-match@1.1.1
+
 ## 1.0.1
 
 ### Patch Changes
