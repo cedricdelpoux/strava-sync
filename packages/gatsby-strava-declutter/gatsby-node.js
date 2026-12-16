@@ -9,6 +9,7 @@ exports.pluginOptionsSchema = ({Joi}) =>
     minZoom: Joi.number().integer().min(0),
     maxZoom: Joi.number().integer().min(0),
     maxOverlapFactor: Joi.number().min(0),
+    getCoordinates: Joi.function(),
     storeDir: Joi.string(),
   })
 
@@ -73,6 +74,7 @@ async function runUpdate(args, options) {
     node,
     actions: {createNode, deleteNode},
     createContentDigest,
+    getNode,
     getNodesByType,
     reporter,
     store,
@@ -81,6 +83,7 @@ async function runUpdate(args, options) {
     minZoom,
     maxZoom,
     maxOverlapFactor,
+    getCoordinates,
     filter,
     storeDir = ".strava-declutter",
   } = options
@@ -102,6 +105,9 @@ async function runUpdate(args, options) {
     minZoom,
     maxZoom,
     maxOverlapFactor,
+    // `getNode` is only in the API args, so it is bound here
+    getCoordinates:
+      getCoordinates && ((activity) => getCoordinates(activity, {getNode})),
     logger: createLogger(reporter),
   })
   const nodeIds = new Set()

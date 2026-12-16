@@ -25,6 +25,7 @@ const declutter = async ({
   minZoom,
   maxZoom,
   maxOverlapFactor,
+  getCoordinates,
   logger,
 }) => {
   const sync = globalThis[SYNC_KEY]
@@ -46,6 +47,7 @@ const declutter = async ({
     minZoom,
     maxZoom,
     maxOverlapFactor,
+    getCoordinates,
     logger,
   })
 }
@@ -60,6 +62,7 @@ const declutter = async ({
  * @param {number} [options.minZoom]
  * @param {number} [options.maxZoom]
  * @param {number} [options.maxOverlapFactor]
+ * @param {(activity: any) => number[][] | null | undefined} [options.getCoordinates] The `[lng, lat]` line to declutter instead of the GPS, null keeps the GPS
  * @param {string} [options.storeDir] ".strava-declutter" by default
  * @param {{info: (message: string) => void, warn: (message: string) => void, error: (message: string) => void}} [options.logger]
  */
@@ -90,6 +93,7 @@ export const withStravaDeclutter = (nextConfig = {}, options = {}) => {
         minZoom: options.minZoom,
         maxZoom: options.maxZoom,
         maxOverlapFactor: options.maxOverlapFactor,
+        getCoordinates: options.getCoordinates,
         logger,
       })
     }

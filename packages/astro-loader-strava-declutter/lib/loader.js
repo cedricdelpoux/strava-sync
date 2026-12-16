@@ -38,6 +38,7 @@ const resolveSyncedStoreDir = (root, logger) => {
  * @param {number} [options.minZoom]
  * @param {number} [options.maxZoom]
  * @param {number} [options.maxOverlapFactor]
+ * @param {(activity: any) => number[][] | null | undefined} [options.getCoordinates] The `[lng, lat]` line to declutter instead of the GPS, null keeps the GPS
  * @param {string} [options.storeDir] Where the declutter is kept between builds, ".strava-declutter" by default
  * @returns {import("astro/loaders").Loader}
  */
@@ -61,6 +62,7 @@ export const stravaDeclutterLoader = (options = {}) => ({
       minZoom: options.minZoom,
       maxZoom: options.maxZoom,
       maxOverlapFactor: options.maxOverlapFactor,
+      getCoordinates: options.getCoordinates,
       logger,
     })
     const ids = new Set()

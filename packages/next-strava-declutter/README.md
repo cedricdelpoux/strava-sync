@@ -91,6 +91,7 @@ Returns a Next.js config function. `nextConfig` is the config returned by `withS
 | `minZoom`          | `false`  | Number   | `6`                     | `8`                                                |
 | `maxZoom`          | `false`  | Number   | `12`                    | `14`                                               |
 | `maxOverlapFactor` | `false`  | Number   | `4`                     | `0`                                                |
+| `getCoordinates`   | `false`  | Function | the GPS                 | `(activity) => matchedLine(activity)`              |
 | `storeDir`         | `false`  | String   | `".strava-declutter"`   | `"data/declutter"`                                 |
 | `logger`           | `false`  | Object   | `console` with a prefix | `{info, warn, error}`                              |
 

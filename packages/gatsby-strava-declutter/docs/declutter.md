@@ -52,12 +52,43 @@ module.exports = {
 | `minZoom`          | `6`                   | The lowest zoom generalized, the lower ones draw its lines                                                                                                                                                                                                                               |
 | `maxZoom`          | `12`                  | The highest zoom generalized, the full tracks show from the next one                                                                                                                                                                                                                     |
 | `maxOverlapFactor` | `4`                   | The longest shared stretch kept drawn, as a multiple of the proximity distance of the zoom, `0` hides every shared stretch, see [the options of `strava-declutter`](https://github.com/cedricdelpoux/strava-sync/blob/main/packages/strava-declutter/docs/declutter.md#maxoverlapfactor) |
+| `getCoordinates`   | the GPS               | `(activity, {getNode}) => [[lng, lat], ...] \| null`, the line to declutter instead of the GPS of an activity, for example a map-matched line, `null` keeps the GPS, see [`getCoordinates`](#getcoordinates)                                                                             |
 | `storeDir`         | `".strava-declutter"` | Where the result is kept between builds, see [Store](#store)                                                                                                                                                                                                                             |
 
 Only activities with at least two points are ever compared. An activity left
 out by `filter` gets no `declutter` (`null`).
 
 The zoom options, the order of the activities and the store are those of [strava-declutter](https://github.com/cedricdelpoux/strava-sync/tree/main/packages/strava-declutter/docs/declutter.md). `filter` receives the `StravaActivity` node.
+
+### `getCoordinates`
+
+By default an activity is decluttered on its GPS. `getCoordinates` returns
+another line for it, for example the map-matched line from
+[gatsby-strava-match](https://github.com/cedricdelpoux/strava-sync/tree/main/packages/gatsby-strava-match).
+It receives the `StravaActivity` node and `{getNode}` from Gatsby, and returns
+`[[lng, lat], ...]` with at least two points, or `null` to keep the GPS of that
+activity. The two plugins do not depend on each other: the site wires them.
+
+```js
+{
+  resolve: "gatsby-strava-declutter",
+  options: {
+    getCoordinates: (activity, {getNode}) => {
+      const match = getNode(`match-${activity.id}`)
+
+      return match && toLine(match.geojson) // [[lng, lat], ...]
+    },
+  },
+},
+```
+
+The plugin that creates the nodes `getCoordinates` reads must come before
+`gatsby-strava-declutter` in the `plugins` list, since both run in
+`onPostBootstrap`, in that order. In `gatsby develop`, an activity that
+arrives while it runs is decluttered in `onCreateNode`, where its match may
+not exist yet: it is then decluttered on its GPS, and again on its matched
+line at the next start. The squares and everything else keep the GPS, see
+[the options of `strava-declutter`](https://github.com/cedricdelpoux/strava-sync/blob/main/packages/strava-declutter/docs/declutter.md#getcoordinates).
 
 ## `StravaActivity.declutter`
 
