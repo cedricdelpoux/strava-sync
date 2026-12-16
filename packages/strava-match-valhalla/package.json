@@ -1,6 +1,6 @@
 {
   "name": "strava-match-valhalla",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "The Valhalla engine of strava-match: snaps your Strava activities onto the OpenStreetMap network, locally",
   "repository": {
     "type": "git",
@@ -61,7 +61,7 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "strava-match": "^0.0.0"
+    "strava-match": "^1.0.0"
   },
   "scripts": {
     "build": "tsc",
