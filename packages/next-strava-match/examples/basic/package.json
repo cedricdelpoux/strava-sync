@@ -1,0 +1,19 @@
+{
+  "name": "next-strava-match-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 8120",
+    "build": "next build",
+    "start": "next start -p 8120",
+    "token": "strava-sync token"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "next-strava": "file:../../../next-strava",
+    "next-strava-match": "file:../..",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "strava-match-valhalla": "file:../../../strava-match-valhalla"
+  }
+}
