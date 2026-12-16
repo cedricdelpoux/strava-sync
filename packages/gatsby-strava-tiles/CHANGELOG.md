@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+### Minor Changes
+
+- 0a28ac9: The monthly parts of the athlete tiles expose the new `squareGain` and `clusterGain` fields of `strava-tiles` in the GraphQL schema, and `getGains` is exported from the plugin. The docs describe the hatched square gain and closed in tiles of the activity images.
+
+### Patch Changes
+
+- Updated dependencies [a54c1be]
+  - strava-tiles@1.1.0
+
 ## 1.0.1
 
 ### Patch Changes
