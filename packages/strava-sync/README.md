@@ -59,6 +59,7 @@ npx strava-sync activities                 # fetch what is new
 npx strava-sync activities --after 2026-01-01 --streams latlng
 npx strava-sync activities --reconcile     # compare the store with the account
 npx strava-sync activities --reconcile --write
+npx strava-sync activities --wait          # wait out the short rate limit instead of stopping
 npx strava-sync activity 4291234567 --streams --refresh
 npx strava-sync routes --route-streams
 npx strava-sync status                     # count what the store holds

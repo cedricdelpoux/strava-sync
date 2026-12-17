@@ -27,6 +27,7 @@ const FLAGS = [
   "reconcile",
   "refresh",
   "route-streams",
+  "wait",
   "write",
   ...DETAIL_FLAGS,
 ]
@@ -70,6 +71,7 @@ export const parseArgs = (
     refresh: false,
     routeStreams: false,
     storeDir: null,
+    wait: false,
     write: false,
   }
 

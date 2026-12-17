@@ -69,7 +69,7 @@ export const resolveOptions = async (args, loadConfigFile = loadConfig) => {
     config,
     details: {...config?.details, ...args.details},
     storeDir: args.storeDir || config?.storeDir || ".strava",
-    waitOnRateLimit: Boolean(config?.waitOnRateLimit),
+    waitOnRateLimit: args.wait || Boolean(config?.waitOnRateLimit),
     withRouteStreams: args.routeStreams || config?.withRouteStreams || false,
   }
 }

@@ -60,6 +60,7 @@ ${DETAILS_USAGE}
                       the missing ones, and complete the stored ones
   --force            With --reconcile, delete them even when they are more than a
                       tenth of the store
+  --wait             Wait for the next quarter hour on the short rate limit, not stop
 ${getSharedUsage(configFile)}
 `,
   activity: `Usage: ${name} <activityId> [options]
@@ -73,6 +74,7 @@ ${DETAILS_USAGE}
   --refresh          Fetch the activity itself again, to pick up an edit made on
                       strava.com. Costs one request, implied the first time an
                       activity is fetched, and by --all
+  --wait             Wait for the next quarter hour on the short rate limit, not stop
 ${getSharedUsage(configFile)}
 `,
   routes: `Usage: ${name} [options]
@@ -82,6 +84,7 @@ Fetches your routes and writes them to the store.
 Options:
   --route-streams    Fetch the full stream of each route, one request each, only
                       for the routes that are new or edited
+  --wait             Wait for the next quarter hour on the short rate limit, not stop
 ${getSharedUsage(configFile)}
 `,
   status: `Usage: ${name} [options]
@@ -165,6 +168,7 @@ const runActivities = async (argv, {usage, loadConfigFile}) => {
       "dir",
       "force",
       "reconcile",
+      "wait",
       "write",
     ],
   })
@@ -243,7 +247,7 @@ const runActivities = async (argv, {usage, loadConfigFile}) => {
 
 const runActivity = async (argv, {usage, loadConfigFile}) => {
   const args = parseArgs(argv, {
-    options: [...DETAILS_OPTIONS, ...CONFIG_OPTIONS, "refresh", "dir"],
+    options: [...DETAILS_OPTIONS, ...CONFIG_OPTIONS, "refresh", "dir", "wait"],
     withActivityId: true,
   })
   const {activityId, all, details, help, refresh} = args
@@ -289,7 +293,7 @@ const runActivity = async (argv, {usage, loadConfigFile}) => {
 
 const runRoutes = async (argv, {usage, loadConfigFile}) => {
   const args = parseArgs(argv, {
-    options: [...CONFIG_OPTIONS, "dir", "route-streams"],
+    options: [...CONFIG_OPTIONS, "dir", "route-streams", "wait"],
   })
 
   if (args.help) {
