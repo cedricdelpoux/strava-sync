@@ -64,6 +64,7 @@ export const parseArgs = (
     details: {},
     force: false,
     help: false,
+    missing: null,
     noConfig: false,
     reconcile: false,
     refresh: false,
@@ -109,6 +110,11 @@ export const parseArgs = (
       throw new Error(`\`--${name}\` takes no value`)
     } else if (name === "dir") {
       args.storeDir = readValue()
+    } else if (name === "missing") {
+      args.missing = readValue()
+
+      if (!args.missing)
+        throw new Error("`--missing` needs `streams` or `photos`")
     } else if (name === "config") {
       args.configPath = readValue()
 

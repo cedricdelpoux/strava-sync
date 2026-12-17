@@ -8,6 +8,8 @@ import {loadEnvFiles, persistTokenToEnvFiles} from "../env.js"
 import {consoleLogger} from "../logger.js"
 import {countMissingRequests, reconcileActivities} from "../reconcile.js"
 import {syncRoutes} from "../routes.js"
+import {DEFAULT_PHOTO_SIZE} from "../photos.js"
+import {getStoreStatus} from "../status.js"
 import {createFileStore} from "../store.js"
 import {
   CONFIG_OPTIONS,
@@ -80,6 +82,16 @@ Fetches your routes and writes them to the store.
 Options:
   --route-streams    Fetch the full stream of each route, one request each, only
                       for the routes that are new or edited
+${getSharedUsage(configFile)}
+`,
+  status: `Usage: ${name} [options]
+
+Counts what the store holds, to compare stores and see what they lack. Reads
+the store only, nothing is fetched or changed.
+
+Options:
+  --missing <what>   List the activities lacking \`streams\` or \`photos\`
+  --photos[=size]    Count the photos fetched at this size, ${DEFAULT_PHOTO_SIZE} by default
 ${getSharedUsage(configFile)}
 `,
 })
@@ -301,6 +313,69 @@ const runRoutes = async (argv, {usage, loadConfigFile}) => {
   return Boolean(routes)
 }
 
+const MISSING_LISTS = {
+  streams: "withoutStreams",
+  photos: "withoutPhotosFetched",
+}
+
+const runStatus = async (argv, {usage, loadConfigFile}) => {
+  const args = parseArgs(argv, {
+    options: [...CONFIG_OPTIONS, "dir", "missing", "photos"],
+  })
+
+  if (args.help) {
+    console.log(usage)
+
+    return true
+  }
+
+  if (args.missing && !MISSING_LISTS[args.missing]) {
+    throw new Error("`--missing` takes `streams` or `photos`")
+  }
+
+  const options = await resolveOptions(args, loadConfigFile)
+  const {withPhotos} = options.details
+  const status = await getStoreStatus(
+    createFileStore({dir: path.resolve(options.storeDir)}),
+    typeof withPhotos === "number" ? withPhotos : DEFAULT_PHOTO_SIZE
+  )
+  const rows = [
+    ["activities", String(status.activities.length)],
+    [
+      "with streams",
+      `${status.withStreams.length} (${status.withoutStreams.length} without)`,
+    ],
+    [
+      "photos fetched",
+      `${status.photosFetched.length} (${status.withoutPhotosFetched.length} not yet)`,
+    ],
+    ["with photos", String(status.withPhotos.length)],
+    ["routes", String(status.routes.length)],
+    [
+      "route streams",
+      `${status.routeStreamCount} (${status.routesWithoutStream.length} routes without)`,
+    ],
+    [
+      "last fetch",
+      status.lastFetchDate
+        ? status.lastFetchDate.toISOString().substring(0, 10)
+        : "never",
+    ],
+  ]
+
+  console.log(`Store ${relativeToCwd(options.storeDir)}`)
+  rows.forEach(([label, value]) => console.log(`  ${label.padEnd(15)}${value}`))
+
+  if (args.missing) {
+    const list = status[MISSING_LISTS[args.missing]]
+
+    console.log(`${list.length} activities without ${args.missing}`)
+    list.forEach((activity) => console.log(formatActivity(activity)))
+  }
+
+  return true
+}
+
 const runToken = async (argv, {usage}) => {
   if (parseArgs(argv, {options: []}).help) {
     console.log(usage)
@@ -317,6 +392,7 @@ const RUNNERS = {
   activities: runActivities,
   activity: runActivity,
   routes: runRoutes,
+  status: runStatus,
   token: runToken,
 }
 
@@ -325,7 +401,7 @@ export const COMMAND_NAMES = Object.keys(RUNNERS)
 /**
  * Runs a command of the CLI. `loadConfigFile` replaces the reading of
  * `strava-sync.config.js`, `name`, the command as typed, and `configFile` are shown in the usage.
- * @param {"token" | "activities" | "activity" | "routes"} command
+ * @param {"token" | "activities" | "activity" | "routes" | "status"} command
  * @param {string[]} argv
  * @param {{name?: string, configFile?: string, loadConfigFile?: Function}} [options]
  * @returns {Promise<boolean>} Whether it succeeded

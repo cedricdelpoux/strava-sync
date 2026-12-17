@@ -61,6 +61,9 @@ npx strava-sync activities --reconcile     # compare the store with the account
 npx strava-sync activities --reconcile --write
 npx strava-sync activity 4291234567 --streams --refresh
 npx strava-sync routes --route-streams
+npx strava-sync status                     # count what the store holds
+npx strava-sync status --missing streams   # list the activities without streams
+npx strava-sync status --missing photos    # list the activities with photos not fetched at the asked size
 ```
 
 Run a command with `--help` to list its options. Options can also come from a `strava-sync.config.js`, the flags of the command line adding to it or overriding it:
