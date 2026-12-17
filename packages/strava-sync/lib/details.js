@@ -1,7 +1,7 @@
 import {getCoordinates} from "./coordinates.js"
+import {DEFAULT_PHOTO_SIZE, hasPhotos} from "./photos.js"
 
 const PRIMARY_PHOTO_SIZES = [100, 600, 1800]
-const DEFAULT_PHOTO_SIZE = 1800
 const KUDOS_PER_PAGE = 200
 
 export const getActivityDetails = ({client, id}) =>
@@ -55,11 +55,14 @@ export const enrichActivity = async ({
     ? await get("kudos", {per_page: KUDOS_PER_PAGE})
     : existing?.kudos
   const laps = withLaps ? await get("laps") : existing?.laps
-  const photos = withPhotos
-    ? await get("photos", {
-        size: typeof withPhotos === "number" ? withPhotos : DEFAULT_PHOTO_SIZE,
-      })
-    : existing?.photos
+  const photos =
+    withPhotos && hasPhotos(activity)
+      ? await get("photos", {
+          size:
+            typeof withPhotos === "number" ? withPhotos : DEFAULT_PHOTO_SIZE,
+          photo_sources: true,
+        })
+      : existing?.photos
   const zones = withZones ? await get("zones") : existing?.zones
 
   const freshStreams =

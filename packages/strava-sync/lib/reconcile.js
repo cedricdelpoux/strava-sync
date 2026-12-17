@@ -1,5 +1,6 @@
 import {ACTIVITIES_PER_PAGE, listActivitiesPage} from "./activities.js"
 import {enrichActivity} from "./details.js"
+import {DEFAULT_PHOTO_SIZE, arePhotosDone, hasPhotos} from "./photos.js"
 
 // Past this share of the store, a deletion is more likely a token that sees
 // less than the one the store was built with (another athlete, or private
@@ -11,7 +12,6 @@ const DETAIL_FIELDS = {
   withComments: "comments",
   withKudos: "kudos",
   withLaps: "laps",
-  withPhotos: "photos",
   withZones: "zones",
 }
 
@@ -21,7 +21,8 @@ export const isDeleteBraked = ({deletedCount, comparedCount}) =>
 /**
  * What `requiredDetails` asks for and the stored activity lacks, as details
  * asking for that alone, or null. A stream type counts as there once asked
- * for, even stored as null.
+ * for, even stored as null. Photos are only asked for an activity that has
+ * some, and not again once they hold the size.
  */
 export const getMissingDetails = (activity, requiredDetails = {}) => {
   const {streamsTypes = [], withStreams} = requiredDetails
@@ -44,6 +45,18 @@ export const getMissingDetails = (activity, requiredDetails = {}) => {
     if (requiredDetails[option] && activity[field] === undefined) {
       missing[option] = requiredDetails[option]
     }
+  }
+
+  const {withPhotos} = requiredDetails
+  const photoSize =
+    typeof withPhotos === "number" ? withPhotos : DEFAULT_PHOTO_SIZE
+
+  if (
+    withPhotos &&
+    hasPhotos(activity) &&
+    !arePhotosDone(activity, photoSize)
+  ) {
+    missing.withPhotos = withPhotos
   }
 
   return Object.keys(missing).length > 0 ? missing : null

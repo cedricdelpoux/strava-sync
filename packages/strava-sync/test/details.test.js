@@ -87,11 +87,11 @@ test("keeps the photos summary apart from the fetched photos", async () => {
 
   const activity = await enrichActivity({
     client,
-    activity: {id: "1", photos: {count: 1, primary: {}}},
+    activity: {id: "1", total_photo_count: 1, photos: {count: 1, primary: {}}},
     details: {withPhotos: 600},
   })
 
   expect(activity.photos).toEqual([{unique_id: "p"}])
   expect(activity.photos_summary).toEqual({count: 1, primary: {}})
-  expect(client.calls[0].query).toEqual({size: 600})
+  expect(client.calls[0].query).toEqual({size: 600, photo_sources: true})
 })

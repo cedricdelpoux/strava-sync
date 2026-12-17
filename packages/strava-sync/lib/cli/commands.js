@@ -109,7 +109,7 @@ const printReconcileReport = ({accountCount, deleted, missing, incomplete}) => {
   console.log(`${missing.length} missing from the store`)
   missing.forEach((activity) => console.log(formatActivity(activity)))
   console.log(
-    `${incomplete.length} lacking what the config asks for, ` +
+    `${incomplete.length} lacking the details asked for, ` +
       `${requestCount} request${requestCount === 1 ? "" : "s"}`
   )
   incomplete.forEach(({activity, missingDetails}) =>
@@ -195,7 +195,7 @@ const runActivities = async (argv, {usage, loadConfigFile}) => {
       client,
       store,
       details: options.details,
-      requiredDetails: options.configDetails,
+      requiredDetails: options.details,
       after: options.after,
       before: options.before,
       write: args.write,

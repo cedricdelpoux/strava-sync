@@ -28,7 +28,7 @@ Strava allows 100 requests every 15 minutes and 1000 a day. A history fetched ov
 
 - Incremental sync: only the activities started since the last complete run are fetched
 - Rate limits: reads the read limit headers, waits for the next quarter hour on the short limit, never waits on the daily one
-- Details per activity: laps, comments, kudos, photos, zones and streams at full resolution
+- Details per activity: laps, comments, kudos, photos (only for the activities that have some), zones and streams at full resolution
 - Additive updates: fetching one more detail never drops what an earlier run stored
 - Reconciliation with the account: activities deleted on strava.com, missed or incomplete ones, with a safety brake on mass deletions
 - Routes, with their full stream cached until the route is edited

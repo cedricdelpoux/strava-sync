@@ -65,8 +65,8 @@ The available types are `time`, `distance`, `latlng`, `altitude`, `velocity_smoo
 
 ## Photos
 
-A photo comes back at 1800 pixels, capped at its own resolution, under the `_1800` key, since Strava keys a photo url by the size it was asked for. Ask for another size with `--photos=600`, and the key follows it, `_600`. Strava answers a single size a call, so keep to one size across a store. The size has to be written with an `=`, because a bare number after `--photos` is read as the activity id.
+A photo comes back at 1800 pixels, capped at its own resolution, under the `1800` key, since Strava keys a photo url by the size it was asked for. Ask for another size with `--photos=600`, and the key follows it, `600`. Strava answers a single size a call, so keep to one size across a store. The size has to be written with an `=`, because a bare number after `--photos` is read as the activity id.
 
-`photos` is the list `--photos` fetches. The `{primary, count}` summary Strava puts on an activity is stored as `photos_summary`, and it is the only one that names the photo Strava leads with. Its primary photo comes at three sizes, `urls { _100 _600 _1800 }`, all three on the call `--refresh` already makes.
+`photos` is the list `--photos` fetches, only for an activity that has photos. `--reconcile --photos` fetches them again only for the activities whose photos lack the size, so one stored at 1800 is fetched again when asking `--photos=2048`, and one already at 2048 is skipped. The `{primary, count}` summary Strava puts on an activity is stored as `photos_summary`, and it is the only one that names the photo Strava leads with. Its primary photo comes at three sizes, `urls { _100 _600 _1800 }`, all three on the call `--refresh` already makes.
 
 Each lap, effort, comment and photo comes back from Strava with the activity and the athlete it belongs to embedded on it. Those are dropped, since they are the very activity and athlete they hang off. The athlete on a comment is kept, because it is whoever wrote it.
