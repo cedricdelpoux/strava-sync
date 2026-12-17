@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+### Minor Changes
+
+- 956c32c: Fetch photos from every source, only for the activities that have some. `--reconcile --photos` fetches them again only when they lack the size asked for, and `--photos` on the command line now counts for `--reconcile`.
+- 9ee373f: Add a `status` command that counts what a store holds, and lists the activities lacking streams or photos with `--missing`.
+- 1df652c: Add a `--wait` flag to wait for the next quarter hour on the short rate limit, without a config file.
+
 ## 1.1.0
 
 ### Minor Changes
