@@ -83,7 +83,11 @@ describe("runCli match", () => {
     const data = path.join(dir, "data")
     const points = walk([0, 0], [200, 0], 10)
 
-    await store.writeActivity({id: 1, sport_type: "Run", coordinates: points})
+    await store.writeActivity({
+      id: 1,
+      sport_type: "Run",
+      streams: {latlng: points.map(([lng, lat]) => [lat, lng])},
+    })
     await writeWays(data, {7: {highway: "residential"}})
 
     const match = vi.fn(async ({points: given}) => ({

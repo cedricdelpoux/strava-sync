@@ -16,10 +16,12 @@ describe("runCli", () => {
     await store.writeActivity({
       id: 1,
       start_date: "2024-01-10T08:00:00Z",
-      coordinates: [
-        [1.4, 43.6],
-        [1.41, 43.6],
-      ],
+      streams: {
+        latlng: [
+          [43.6, 1.4],
+          [43.6, 1.41],
+        ],
+      },
     })
 
     const out = path.join(dir, "out.json")
@@ -48,10 +50,12 @@ describe("runCli", () => {
     await store.writeActivity({
       id: 1,
       start_date: "2024-01-10T08:00:00Z",
-      coordinates: [
-        [1.4, 43.6],
-        [1.41, 43.6],
-      ],
+      streams: {
+        latlng: [
+          [43.6, 1.4],
+          [43.6, 1.41],
+        ],
+      },
     })
 
     const out = path.join(dir, "public", "declutter.json")

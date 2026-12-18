@@ -65,6 +65,7 @@ npx strava-sync routes --route-streams
 npx strava-sync status                     # count what the store holds
 npx strava-sync status --missing streams   # list the activities without streams
 npx strava-sync status --missing photos    # list the activities with photos not fetched at the asked size
+npx strava-sync migrate                    # move the streams of an older store to streams/<type>/<id>.json
 ```
 
 Run a command with `--help` to list its options. Options can also come from a `strava-sync.config.js`, the flags of the command line adding to it or overriding it:

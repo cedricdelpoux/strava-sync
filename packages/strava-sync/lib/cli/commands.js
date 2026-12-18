@@ -1,3 +1,4 @@
+import fs from "node:fs/promises"
 import path from "node:path"
 
 import {ACTIVITIES_PER_PAGE, syncActivities} from "../activities.js"
@@ -85,6 +86,15 @@ Options:
   --route-streams    Fetch the full stream of each route, one request each, only
                       for the routes that are new or edited
   --wait             Wait for the next quarter hour on the short rate limit, not stop
+${getSharedUsage(configFile)}
+`,
+  migrate: `Usage: ${name} [options]
+
+Moves the streams of every activity to the \`streams/<type>/<id>.json\` files and
+drops \`streams\` and \`coordinates\` from the activity files. Safe to run again.
+Reads and rewrites the store only, nothing is fetched.
+
+Options:
 ${getSharedUsage(configFile)}
 `,
   status: `Usage: ${name} [options]
@@ -380,6 +390,41 @@ const runStatus = async (argv, {usage, loadConfigFile}) => {
   return true
 }
 
+const runMigrate = async (argv, {usage, loadConfigFile}) => {
+  const args = parseArgs(argv, {options: [...CONFIG_OPTIONS, "dir"]})
+
+  if (args.help) {
+    console.log(usage)
+
+    return true
+  }
+
+  const options = await resolveOptions(args, loadConfigFile)
+  const dir = path.resolve(options.storeDir)
+  const store = createFileStore({dir})
+  const activitiesDir = path.join(dir, "activities")
+  const files = (await fs.readdir(activitiesDir)).filter((name) =>
+    name.endsWith(".json")
+  )
+  let movedCount = 0
+
+  for (const file of files) {
+    const filePath = path.join(activitiesDir, file)
+    const stored = JSON.parse(await fs.readFile(filePath, "utf8"))
+
+    if (!("streams" in stored || "coordinates" in stored)) continue
+
+    await store.writeActivity(stored)
+    movedCount++
+  }
+
+  console.log(
+    `${movedCount} of ${files.length} activities moved to the streams layout in ${relativeToCwd(dir)}`
+  )
+
+  return true
+}
+
 const runToken = async (argv, {usage}) => {
   if (parseArgs(argv, {options: []}).help) {
     console.log(usage)
@@ -396,6 +441,7 @@ const RUNNERS = {
   activities: runActivities,
   activity: runActivity,
   routes: runRoutes,
+  migrate: runMigrate,
   status: runStatus,
   token: runToken,
 }
@@ -405,7 +451,7 @@ export const COMMAND_NAMES = Object.keys(RUNNERS)
 /**
  * Runs a command of the CLI. `loadConfigFile` replaces the reading of
  * `strava-sync.config.js`, `name`, the command as typed, and `configFile` are shown in the usage.
- * @param {"token" | "activities" | "activity" | "routes" | "status"} command
+ * @param {"token" | "activities" | "activity" | "routes" | "status" | "migrate"} command
  * @param {string[]} argv
  * @param {{name?: string, configFile?: string, loadConfigFile?: Function}} [options]
  * @returns {Promise<boolean>} Whether it succeeded

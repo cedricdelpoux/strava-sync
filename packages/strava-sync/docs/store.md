@@ -11,10 +11,17 @@ Fetching a whole Strava history takes minutes and hundreds of requests, so `stra
 ├── route-streams/
 │   └── 3549024706549908168.json
 ├── routes.json
-└── state.json
+├── state.json
+└── streams/
+    ├── distance/
+    │   └── 4291234567.json
+    └── latlng/
+        └── 4291234567.json
 ```
 
 There is one file per activity, named after its id, plus a `state.json` holding the timestamp of the last complete fetch. `athlete.json` and `routes.json` keep the last athlete and routes fetched, for a run that cannot reach Strava because of a network error or a [rate limit](./rate-limits.md). `route-streams/` holds the full track of each route, along with the `updated_at` of the route it was fetched for. A route edited on Strava gets its track fetched again, the others never do.
+
+The streams of an activity live apart, in `streams/<type>/<id>.json` holding `{"data": [...]}`, where `data` is `null` when Strava has no such stream for the activity. The activity file has neither `streams` nor `coordinates`: `createFileStore({dir, streams})` loads the stream types listed in `streams` (every type by default, none with `[]`), and `coordinates` are computed on read from the `latlng` stream, else from the polyline of the activity. A store written by an earlier version, with the streams inside the activity files, is still read, and `npx strava-sync migrate` rewrites it to this layout (it is safe to run again).
 
 The directory is yours: nothing but you empties it. Add it to your `.gitignore`, or commit it to give your continuous integration a full history without spending a single request. The `storeDir` option, or the `--dir` flag, puts it somewhere else.
 

@@ -1,6 +1,8 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 
+import {getCoordinates} from "./coordinates.js"
+
 /**
  * @typedef {object} Store
  * @property {() => Promise<any[]>} readActivities
@@ -46,46 +48,107 @@ const writeJson = async (file, content) => {
 }
 
 /**
- * One JSON file per activity, with `state.json`, `athlete.json`,
- * `routes.json` and `route-streams/<id>.json` next to them.
- * @param {{dir: string}} options
+ * One JSON file per activity without its streams, one file per stream type and
+ * activity in `streams/<type>/<id>.json` (`{data}`, `null` data when Strava had
+ * none), with `state.json`, `athlete.json`, `routes.json` and
+ * `route-streams/<id>.json` next to them. `coordinates` are never stored, they
+ * are computed on read. Activities stored with inline `streams` are still read.
+ * @param {{dir: string, streams?: string[] | true}} options `streams` lists the
+ * stream types to load on read, every type found by default
  * @returns {Store & {dir: string}}
  */
-export const createFileStore = ({dir}) => {
+export const createFileStore = ({dir, streams: streamTypes}) => {
   const activitiesDir = path.join(dir, "activities")
+  const streamsDir = path.join(dir, "streams")
   const activityFile = (id) => path.join(activitiesDir, `${id}.json`)
+  const streamFile = (type, id) => path.join(streamsDir, type, `${id}.json`)
   const routeStreamFile = (id) => path.join(dir, "route-streams", `${id}.json`)
+
+  const listDir = async (folder) => {
+    try {
+      return await fs.readdir(folder)
+    } catch (error) {
+      if (error.code === "ENOENT") return []
+
+      throw error
+    }
+  }
+
+  const listStreamTypes = async () =>
+    Array.isArray(streamTypes) ? streamTypes : await listDir(streamsDir)
+
+  const toActivity = async (stored, types) => {
+    const activity = {...stored}
+    const inline = activity.streams
+    const streams = {}
+
+    for (const [type, data] of Object.entries(inline || {})) {
+      if (!Array.isArray(streamTypes) || streamTypes.includes(type)) {
+        streams[type] = data
+      }
+    }
+
+    for (const type of types) {
+      const stream = await readJson(streamFile(type, activity.id))
+
+      if (stream) streams[type] = stream.data
+    }
+
+    delete activity.coordinates
+    delete activity.streams
+
+    if (Object.keys(streams).length > 0) activity.streams = streams
+
+    const coordinates = getCoordinates({map: activity.map, streams})
+
+    if (coordinates.length > 0) activity.coordinates = coordinates
+
+    return activity
+  }
 
   return {
     dir,
 
     async readActivities() {
-      let files
-
-      try {
-        files = await fs.readdir(activitiesDir)
-      } catch (error) {
-        if (error.code === "ENOENT") return []
-
-        throw error
-      }
-
+      const files = await listDir(activitiesDir)
+      const types = await listStreamTypes()
       const activities = []
 
       for (const file of files.filter((name) => name.endsWith(".json"))) {
-        const activity = await readJson(path.join(activitiesDir, file))
+        const stored = await readJson(path.join(activitiesDir, file))
 
-        if (activity) activities.push(activity)
+        if (stored) activities.push(await toActivity(stored, types))
       }
 
       return activities
     },
 
-    readActivity: (id) => readJson(activityFile(id)),
+    async readActivity(id) {
+      const stored = await readJson(activityFile(id))
 
-    writeActivity: (activity) => writeJson(activityFile(activity.id), activity),
+      return stored ? toActivity(stored, await listStreamTypes()) : null
+    },
 
-    deleteActivity: (id) => fs.rm(activityFile(id), {force: true}),
+    async writeActivity(activity) {
+      const stored = {...activity}
+
+      delete stored.streams
+      delete stored.coordinates
+
+      for (const [type, data] of Object.entries(activity.streams || {})) {
+        await writeJson(streamFile(type, activity.id), {data})
+      }
+
+      await writeJson(activityFile(activity.id), stored)
+    },
+
+    async deleteActivity(id) {
+      for (const type of await listDir(streamsDir)) {
+        await fs.rm(streamFile(type, id), {force: true})
+      }
+
+      await fs.rm(activityFile(id), {force: true})
+    },
 
     async readState() {
       return (await readJson(path.join(dir, "state.json"))) || {}
