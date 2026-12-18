@@ -1,6 +1,6 @@
 {
   "name": "next-strava-match",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Next.js integration to snap your Strava activities onto the roads and paths they really used",
   "repository": {
     "type": "git",
@@ -76,7 +76,7 @@
   },
   "dependencies": {
     "strava-match": "^1.1.1",
-    "strava-sync": "^1.1.0"
+    "strava-sync": "^1.3.0"
   },
   "scripts": {
     "build": "tsc",
