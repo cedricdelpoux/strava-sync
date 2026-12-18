@@ -1,5 +1,13 @@
 # next-strava-declutter
 
+## 1.2.1
+
+### Patch Changes
+
+- d2d4ba0: Load only the streams that the adapter reads from the store, which makes reading a large store faster.
+- Updated dependencies [e8e7ce5]
+  - strava-sync@1.3.0
+
 ## 1.2.0
 
 ### Minor Changes
