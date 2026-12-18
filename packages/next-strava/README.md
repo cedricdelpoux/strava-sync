@@ -123,7 +123,7 @@ Returns a route, or `null`.
 
 Returns the synced athlete, or `null`.
 
-All the functions read the `storeDir` set in `withStrava`. Pass `{storeDir}` as `paths` when they run somewhere the config was not loaded.
+All the functions read the `storeDir` set in `withStrava`. Pass `{storeDir}` as `paths` when they run somewhere the config was not loaded. `getActivities` and `getActivity` also take `{streams}`, the stream types to load on the activities (every type by default, `["latlng"]` for the latlng stream alone, `[]` for none): `coordinates` are always there.
 
 ## How it works
 

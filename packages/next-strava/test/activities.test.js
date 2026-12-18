@@ -65,7 +65,7 @@ test("removes what the laps repeat of their activity", async () => {
 test("rounds the coordinates and turns the stored ones back into numbers", async () => {
   await store.writeActivity(
     activity(1, "2026-01-01T10:00:00Z", {
-      coordinates: [[2.123456789, 48.987654321]],
+      streams: {latlng: [[48.987654321, 2.123456789]]},
       start_latlng: ["48.5", 2.5],
     })
   )
@@ -128,4 +128,21 @@ test("returns the athlete without its raw routes", async () => {
 
 test("returns null for an athlete that is not synced", async () => {
   expect(await getAthlete(paths())).toBeNull()
+})
+
+test("loads only the stream types asked", async () => {
+  await store.writeActivity(
+    activity(1, "2026-01-01T10:00:00Z", {
+      streams: {latlng: [[10, 20]], distance: [0]},
+    })
+  )
+
+  const [some] = await getActivities({...paths(), streams: ["distance"]})
+  const [none] = await getActivities({...paths(), streams: []})
+  const one = await getActivity(1, {...paths(), streams: ["latlng"]})
+
+  expect(some.streams).toEqual({distance: [0]})
+  expect(none.streams).toBeUndefined()
+  expect(one.streams).toEqual({latlng: [[10, 20]]})
+  expect(none.coordinates).toBeUndefined()
 })

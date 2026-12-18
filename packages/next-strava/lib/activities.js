@@ -12,7 +12,8 @@ import {resolveStoreDir} from "./options.js"
  * @typedef {import("./options.js").PathOptions} PathOptions
  */
 
-const openStore = (paths) => createFileStore({dir: resolveStoreDir(paths)})
+const openStore = (paths) =>
+  createFileStore({dir: resolveStoreDir(paths), streams: paths?.streams})
 
 const toRoute = async (route, store) => {
   const stream = await store.readRouteStream(getRouteId(route))

@@ -5,6 +5,7 @@ const ENV_NAME = "NEXT_STRAVA_STORE_DIR"
 /**
  * @typedef {object} PathOptions
  * @property {string} [storeDir] Directory of the strava-sync store, ".strava" by default
+ * @property {string[]} [streams] Stream types to load on the activities, every type by default
  */
 
 export const DEFAULT_STORE_DIR = ".strava"
