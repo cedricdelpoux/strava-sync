@@ -52,7 +52,7 @@ const synced = (promise = Promise.resolve()) => {
 }
 
 test("matches the stored activities once the sync is over", async () => {
-  await strava.writeActivity({id: 1, id_str: "1", name: "A", coordinates: []})
+  await strava.writeActivity({id: 1, id_str: "1", name: "A"})
   let endSync
   const config = withStravaMatch(
     synced(new Promise((done) => (endSync = done))),
@@ -67,7 +67,7 @@ test("matches the stored activities once the sync is over", async () => {
   await loading
   expect(matchActivities).toHaveBeenCalledOnce()
   expect(vi.mocked(matchActivities).mock.calls[0][0].activities).toEqual([
-    {id: "1", name: "A", coordinates: []},
+    {id: "1", name: "A"},
   ])
 })
 

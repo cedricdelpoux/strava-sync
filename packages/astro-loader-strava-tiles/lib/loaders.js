@@ -10,6 +10,9 @@ import {
   createStravaRouteTilesSchema,
 } from "./schema.js"
 
+// Only the streams this adapter reads
+const STREAMS = ["latlng"]
+
 const DEFAULT_SYNC_STORE_DIR = ".strava"
 
 // Set by astro-loader-strava: a `Map` of the promise of each store directory,
@@ -41,7 +44,7 @@ const computeOnce = ({syncStoreDir, logger}) => {
       (async () => {
         await globalThis[SYNCS_KEY]?.get(syncStoreDir)
 
-        const store = createFileStore({dir: syncStoreDir})
+        const store = createFileStore({dir: syncStoreDir, streams: STREAMS})
 
         const tiles = computeTiles({
           activities: (await store.readActivities()).map(normalizeActivity),

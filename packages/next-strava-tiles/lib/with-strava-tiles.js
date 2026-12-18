@@ -6,6 +6,9 @@ import {computeTiles, readRoutes} from "strava-tiles"
 
 import {DEFAULT_STORE_DIR, rememberStoreDir, TILES_FILE} from "./options.js"
 
+// Only the streams this adapter reads
+const STREAMS = ["latlng"]
+
 const PHASES = ["phase-development-server", "phase-production-build"]
 const COMPUTED_ENV_NAME = "NEXT_STRAVA_TILES_COMPUTED"
 
@@ -38,7 +41,7 @@ const compute = async ({storeDir, routes, logger}) => {
 
   await sync.promise
 
-  const store = createFileStore({dir: sync.storeDir})
+  const store = createFileStore({dir: sync.storeDir, streams: STREAMS})
   const {activityTiles, athleteTiles, routeTiles} = computeTiles({
     activities: (await store.readActivities()).map(normalizeActivity),
     routes: routes.strava ? await readRoutes(store) : [],

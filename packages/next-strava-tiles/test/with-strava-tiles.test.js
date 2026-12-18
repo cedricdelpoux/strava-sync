@@ -42,10 +42,12 @@ const walk = (id, start_date) => ({
   id,
   id_str: String(id),
   start_date,
-  coordinates: [
-    [2.35, 48.85],
-    [2.36, 48.86],
-  ],
+  streams: {
+    latlng: [
+      [48.85, 2.35],
+      [48.86, 2.36],
+    ],
+  },
 })
 
 test("writes the tiles of the activities once the sync is over", async () => {

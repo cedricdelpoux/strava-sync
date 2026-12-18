@@ -11,6 +11,9 @@ import {createFileStore, normalizeActivity} from "strava-sync"
 import {loadEngine} from "./engine.js"
 import {createStravaMatchSchema} from "./schema.js"
 
+// Only the streams this adapter reads
+const STREAMS = ["latlng", "distance"]
+
 const DEFAULT_SYNC_STORE_DIR = ".strava"
 const DEFAULT_STORE_DIR = ".strava-match"
 
@@ -71,7 +74,10 @@ export const stravaMatchLoader = (options = {}) => {
       // Astro loads the collections in parallel
       await globalThis[SYNCS_KEY]?.get(syncStoreDir)
 
-      const stored = await createFileStore({dir: syncStoreDir}).readActivities()
+      const stored = await createFileStore({
+        dir: syncStoreDir,
+        streams: STREAMS,
+      }).readActivities()
       const {createEngine} = await loadEngine(engineName)
       const engine = await createEngine({
         ...engineOptions,

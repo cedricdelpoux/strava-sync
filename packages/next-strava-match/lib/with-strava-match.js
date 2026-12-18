@@ -10,6 +10,9 @@ import {createFileStore, normalizeActivity} from "strava-sync"
 import {loadEngine} from "./engine.js"
 import {DEFAULT_STORE_DIR, rememberStoreDir} from "./options.js"
 
+// Only the streams this adapter reads
+const STREAMS = ["latlng", "distance"]
+
 const PHASES = ["phase-development-server", "phase-production-build"]
 const MATCHED_ENV_NAME = "NEXT_STRAVA_MATCHED"
 
@@ -48,7 +51,10 @@ const match = async ({
 
   await sync.promise
 
-  const stored = await createFileStore({dir: sync.storeDir}).readActivities()
+  const stored = await createFileStore({
+    dir: sync.storeDir,
+    streams: STREAMS,
+  }).readActivities()
   const {createEngine} = await loadEngine(engineName)
   const engine = await createEngine({
     ...engineOptions,

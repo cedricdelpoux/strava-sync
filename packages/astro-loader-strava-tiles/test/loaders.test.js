@@ -62,7 +62,9 @@ const walk = (id, start_date, coordinates) => ({
   id,
   id_str: String(id),
   start_date,
-  coordinates,
+  ...(coordinates && {
+    streams: {latlng: coordinates.map(([lng, lat]) => [lat, lng])},
+  }),
 })
 
 const paris = [

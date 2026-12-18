@@ -43,7 +43,7 @@ const synced = (promise = Promise.resolve()) => {
 }
 
 test("declutters the stored activities once the sync is over", async () => {
-  await strava.writeActivity({id: 1, id_str: "1", name: "A", coordinates: []})
+  await strava.writeActivity({id: 1, id_str: "1", name: "A"})
   let endSync
   const config = withStravaDeclutter(
     synced(new Promise((done) => (endSync = done))),
@@ -58,7 +58,7 @@ test("declutters the stored activities once the sync is over", async () => {
   await loading
   expect(declutterActivities).toHaveBeenCalledOnce()
   expect(vi.mocked(declutterActivities).mock.calls[0][0].activities).toEqual([
-    {id: "1", name: "A", coordinates: []},
+    {id: "1", name: "A"},
   ])
 })
 

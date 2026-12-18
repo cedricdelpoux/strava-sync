@@ -6,6 +6,9 @@ import {createFileStore, normalizeActivity} from "strava-sync"
 
 import {createStravaDeclutterSchema} from "./schema.js"
 
+// Only the streams this adapter reads
+const STREAMS = []
+
 const DEFAULT_SYNC_STORE_DIR = ".strava"
 const DEFAULT_STORE_DIR = ".strava-declutter"
 
@@ -52,7 +55,10 @@ export const stravaDeclutterLoader = (options = {}) => ({
     // Astro loads the collections in parallel
     await globalThis[SYNCS_KEY]?.get(syncStoreDir)
 
-    const stored = await createFileStore({dir: syncStoreDir}).readActivities()
+    const stored = await createFileStore({
+      dir: syncStoreDir,
+      streams: STREAMS,
+    }).readActivities()
     const {results} = await declutterActivities({
       activities: stored.map(normalizeActivity),
       store: createDeclutterStore({

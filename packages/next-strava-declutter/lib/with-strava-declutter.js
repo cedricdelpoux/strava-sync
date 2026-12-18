@@ -5,6 +5,9 @@ import {createFileStore, normalizeActivity} from "strava-sync"
 
 import {DEFAULT_STORE_DIR, rememberStoreDir} from "./options.js"
 
+// Only the streams this adapter reads
+const STREAMS = []
+
 const PHASES = ["phase-development-server", "phase-production-build"]
 const DECLUTTERED_ENV_NAME = "NEXT_STRAVA_DECLUTTERED"
 
@@ -38,7 +41,10 @@ const declutter = async ({
 
   await sync.promise
 
-  const stored = await createFileStore({dir: sync.storeDir}).readActivities()
+  const stored = await createFileStore({
+    dir: sync.storeDir,
+    streams: STREAMS,
+  }).readActivities()
 
   await declutterActivities({
     activities: stored.map(normalizeActivity),
