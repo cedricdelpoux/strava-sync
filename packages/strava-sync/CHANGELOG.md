@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+### Patch Changes
+
+- 64fc4a0: Build the `coordinates` of an activity from its polyline only, never from its streams. The streams stay available for the packages that need the full track.
+
 ## 1.3.0
 
 ### Minor Changes
