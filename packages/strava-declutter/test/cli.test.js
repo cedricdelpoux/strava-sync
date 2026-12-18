@@ -16,12 +16,7 @@ describe("runCli", () => {
     await store.writeActivity({
       id: 1,
       start_date: "2024-01-10T08:00:00Z",
-      streams: {
-        latlng: [
-          [43.6, 1.4],
-          [43.6, 1.41],
-        ],
-      },
+      map: {polyline: "_sbiG_mpG?o}@"},
     })
 
     const out = path.join(dir, "out.json")
@@ -50,12 +45,7 @@ describe("runCli", () => {
     await store.writeActivity({
       id: 1,
       start_date: "2024-01-10T08:00:00Z",
-      streams: {
-        latlng: [
-          [43.6, 1.4],
-          [43.6, 1.41],
-        ],
-      },
+      map: {polyline: "_sbiG_mpG?o}@"},
     })
 
     const out = path.join(dir, "public", "declutter.json")

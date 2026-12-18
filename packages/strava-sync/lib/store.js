@@ -99,7 +99,7 @@ export const createFileStore = ({dir, streams: streamTypes}) => {
 
     if (Object.keys(streams).length > 0) activity.streams = streams
 
-    const coordinates = getCoordinates({map: activity.map, streams})
+    const coordinates = getCoordinates({map: activity.map})
 
     if (coordinates.length > 0) activity.coordinates = coordinates
 

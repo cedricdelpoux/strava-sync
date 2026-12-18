@@ -62,10 +62,10 @@ test("removes what the laps repeat of their activity", async () => {
   ])
 })
 
-test("rounds the coordinates and turns the stored ones back into numbers", async () => {
+test("decodes the coordinates and turns the stored ones back into numbers", async () => {
   await store.writeActivity(
     activity(1, "2026-01-01T10:00:00Z", {
-      streams: {latlng: [[48.987654321, 2.123456789]]},
+      map: {polyline: "y{~iHsv}K"},
       start_latlng: ["48.5", 2.5],
     })
   )

@@ -74,7 +74,7 @@ export const enrichActivity = async ({
       ? {...existing?.streams, ...freshStreams}
       : null
 
-  const coordinates = getCoordinates({map: activity.map, streams})
+  const coordinates = getCoordinates({map: activity.map})
 
   // Strava puts a `{primary, count}` summary under `photos`, the name the
   // fetched list takes

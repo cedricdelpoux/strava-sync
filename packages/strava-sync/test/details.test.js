@@ -37,6 +37,7 @@ test("adds streams type by type and keeps what an earlier run added", async () =
   })
   const existing = {
     id: "1",
+    map: {polyline: polyline.encode(latlng)},
     laps: [{id: "lap"}],
     streams: {latlng, time: [0, 1]},
   }

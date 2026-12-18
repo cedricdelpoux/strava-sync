@@ -54,7 +54,7 @@ npx strava-sync activity 4291234567 --streams heartrate
 
 The `latlng` stream holds the recorded points at their full precision, and is what `coordinates` is built from when you fetch it. An activity without GPS data, an indoor workout for instance, comes back without that stream, with no error and no `coordinates`.
 
-`coordinates` is built from the stream when it is there, then from `map.polyline`, the complete track, then from `map.summary_polyline`, its simplified version. It is rounded to 5 decimals, about a meter. `--refresh` alone is enough to get `polyline`, without spending a request on a stream.
+`coordinates` is built from `map.polyline`, the complete track, then from `map.summary_polyline`, its simplified version, never from a stream. It is rounded to 5 decimals, about a meter. `--refresh` alone is enough to get `polyline`, without spending a request on a stream.
 
 ```shell
 npx strava-sync activity 4291234567 --streams latlng,heartrate,altitude

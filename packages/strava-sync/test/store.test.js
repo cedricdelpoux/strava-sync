@@ -80,7 +80,6 @@ test("writes the streams to one file per type and keeps them out of the activity
     id: "1",
     name: "Ride",
     streams: {latlng: [[48.1, 2.2]], distance: [0]},
-    coordinates: [[2.2, 48.1]],
   })
 })
 
@@ -124,7 +123,7 @@ test("loads only the stream types asked", async () => {
   ).toEqual(["distance", "latlng"])
 })
 
-test("computes the coordinates on read, from the latlng stream or the polyline", async () => {
+test("computes the coordinates on read, from the polyline and never from the streams", async () => {
   const store = createFileStore({dir})
 
   await store.writeActivity({id: "1", map: {summary_polyline: ENCODED}})
@@ -135,7 +134,7 @@ test("computes the coordinates on read, from the latlng stream or the polyline",
   })
 
   expect((await store.readActivity("1")).coordinates).toHaveLength(2)
-  expect((await store.readActivity("2")).coordinates).toEqual([[20, 10]])
+  expect((await store.readActivity("2")).coordinates).toHaveLength(2)
   expect((await readRaw("activities/2.json")).coordinates).toBeUndefined()
   expect(
     (await createFileStore({dir, streams: []}).readActivity("2")).coordinates
@@ -157,7 +156,6 @@ test("reads the old layout, ignoring its coordinates and filtering its streams",
 
   expect(await store.readActivity("1")).toEqual({
     id: "1",
-    coordinates: [[20, 10]],
     streams: {latlng: [[10, 20]], distance: [0]},
   })
   expect(
@@ -226,7 +224,7 @@ test("migrate moves an old store to the new layout, and can run again", async ()
   expect(await readRaw("streams/latlng/1.json")).toEqual({data: [[10, 20]]})
   expect(await readRaw("streams/heartrate/1.json")).toEqual({data: null})
   expect(await run()).toContain("0 of 1 activities moved")
-  expect((await createFileStore({dir}).readActivity("1")).coordinates).toEqual([
-    [20, 10],
-  ])
+  expect(
+    (await createFileStore({dir}).readActivity("1")).streams.latlng
+  ).toEqual([[10, 20]])
 })

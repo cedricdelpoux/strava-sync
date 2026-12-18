@@ -182,7 +182,7 @@ An activity created or updated is fetched and written to the store, a deleted on
 - **HTTP client**: `strava-sync` uses a small `fetch` client of its own. The `strava` package (v3.1.0) was evaluated and rejected: it parses responses with the native `response.json()`, which rounds the 19 digit ids of segment efforts and routes, it only exposes the overall rate limit rather than the read one that binds first, and it sets no timeout. `strava-v3`, used by the first versions of `gatsby-source-strava`, has the same parsing problem and a 10 second timeout that cannot be changed through its public API.
 - **Ids**: responses are parsed with `json-bigint`. A number of 16 digits or more that is an integer stays a string, and a decimal of that size becomes a number again.
 - **Streams**: fetched at full resolution, without Strava's resampling past 10000 points. A type the activity has no data for is stored as `null`, so it is not asked for again.
-- **Coordinates**: taken from the `latlng` stream, then `polyline`, then `summary_polyline`, rounded to 5 decimals, as `[lng, lat]`.
+- **Coordinates**: taken from `polyline`, then `summary_polyline`, rounded to 5 decimals, as `[lng, lat]`. They are the light track of an activity, never built from its streams.
 - **Cursor**: `lastFetch` means everything older is stored, so it only moves after a complete walk of the history.
 
 ## Support this project

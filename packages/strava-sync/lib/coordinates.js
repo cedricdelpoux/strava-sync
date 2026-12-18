@@ -7,8 +7,9 @@ export const roundPoint = (point) =>
     (value) => Math.round(value * COORDINATE_FACTOR) / COORDINATE_FACTOR
   )
 
-// The full resolution latlng stream beats `polyline`, which Strava simplifies
+// The latlng stream (routes, tiles) beats `polyline`, which Strava simplifies
 // for display, which beats `summary_polyline`. Points are [lng, lat].
+/** @param {{map?: any, streams?: any}} options */
 export const getCoordinates = ({map, streams}) => {
   const encoded = map && (map.polyline || map.summary_polyline)
   const points =
