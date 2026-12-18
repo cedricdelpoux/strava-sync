@@ -9,6 +9,7 @@ import {
   yToLat,
 } from "./map.js"
 import {roundTo5Decimals} from "./utils.js"
+import {getActivityTrack} from "./track.js"
 
 // Beyond this, two consecutive points are a GPS pause (train, ferry...)
 // and the tiles between them don't count
@@ -87,10 +88,10 @@ function pointsToTiles(points, {detectGaps = false} = {}) {
 function getTileActivities(activities) {
   const tileActivities = {}
 
-  activities.forEach(({id, coordinates}) => {
-    if (!coordinates) return
+  activities.forEach((activity) => {
+    const {id} = activity
 
-    pointsToTiles(coordinates).forEach((tile) => {
+    pointsToTiles(getActivityTrack(activity).points).forEach((tile) => {
       const key = tileKey(tile)
       if (!tileActivities[key]) tileActivities[key] = []
       tileActivities[key].push(id)

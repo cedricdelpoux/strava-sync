@@ -3,6 +3,7 @@ import {getAthleteTiles} from "./athlete.js"
 import {silentLogger} from "./logger.js"
 import {getRouteTiles} from "./route.js"
 import {distinctTiles} from "./tiles.js"
+import {getActivityTrack} from "./track.js"
 
 // New tiles only make sense in chronological order, which Strava doesn't
 // guarantee
@@ -19,7 +20,7 @@ const byStartDate = (a, b) =>
  * or not.
  * @param {object} options
  * @param {{id: string | number, start_date: string, coordinates?: number[][], streams?: any}[]} options.activities
- *   As strava-sync stores them. Those without `coordinates` are left out
+ *   As strava-sync stores them. Those with neither a `latlng` stream nor `coordinates` are left out
  * @param {{id: string | number, coordinates?: number[][]}[]} [options.routes]
  * @param {import("./logger.js").Logger} [options.logger]
  * @returns {{
@@ -39,7 +40,7 @@ export const computeTiles = ({
   const coveredTiles = []
 
   activities
-    .filter(({coordinates}) => coordinates && coordinates.length > 0)
+    .filter((activity) => getActivityTrack(activity).points.length > 0)
     .sort(byStartDate)
     .forEach((activity) => {
       const newTiles = getActivityTiles(activity, coveredTiles)
