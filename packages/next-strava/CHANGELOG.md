@@ -1,5 +1,16 @@
 # next-strava
 
+## 1.1.0
+
+### Minor Changes
+
+- 1ee61d3: Add a `streams` option to `getActivities` and `getActivity` to load only some stream types of the activities.
+
+### Patch Changes
+
+- Updated dependencies [e8e7ce5]
+  - strava-sync@1.3.0
+
 ## 1.0.0
 
 ### Major Changes
