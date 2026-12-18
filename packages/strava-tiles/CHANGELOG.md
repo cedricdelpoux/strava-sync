@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+### Patch Changes
+
+- 4a35863: Stop importing `strava-sync` from the tile helpers, which pulled Node modules into the browser bundle of `strava-tiles/tiles`.
+
 ## 1.2.0
 
 ### Minor Changes
