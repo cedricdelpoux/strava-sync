@@ -56,7 +56,7 @@
   "devDependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "peerDependencies": {
     "gatsby": ">=3.0.0",
