@@ -10,10 +10,11 @@ import {Tiles} from "../components/map-tiles"
 import {graphql} from "gatsby"
 import {uniqueTiles} from "../../../utils/tiles"
 
-const coverageOutline = ({square, cluster, rest}) => [
-  ...square,
-  ...cluster,
-  ...rest,
+const coverageOutline = ({maxSquare, maxCluster, otherClusters, rest}) => [
+  ...maxSquare.outline,
+  ...maxCluster.outline,
+  ...otherClusters.outline,
+  ...rest.outline,
 ]
 
 const RoutesMap = ({
@@ -35,7 +36,7 @@ const RoutesMap = ({
     [routes]
   )
   const coverage = stravaAthlete
-    ? coverageOutline(stravaAthlete.tiles.parts.outlines)
+    ? coverageOutline(stravaAthlete.tiles.parts)
     : []
 
   return (
@@ -92,10 +93,17 @@ export const pageQuery = graphql`
     stravaAthlete {
       tiles {
         parts {
-          outlines {
-            square
-            cluster
-            rest
+          maxSquare {
+            outline
+          }
+          maxCluster {
+            outline
+          }
+          otherClusters {
+            outline
+          }
+          rest {
+            outline
           }
         }
       }

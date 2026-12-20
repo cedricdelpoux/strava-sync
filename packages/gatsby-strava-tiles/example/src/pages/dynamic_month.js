@@ -3,6 +3,7 @@ import "mapbox-gl/dist/mapbox-gl.css"
 import {
   ACTIVITY_COLOR,
   CLUSTER_COLOR,
+  MAX_CLUSTER_COLOR,
   NEW_TILE_COLOR,
   SQUARE_COLOR,
   TILE_COLOR,
@@ -40,21 +41,26 @@ const Map = ({
     () => activities.filter(({start_date}) => start_date.startsWith(yearMonth)),
     [yearMonth]
   )
-  const monthTiles = useMemo(
-    () => tiles.monthly.find((tiles) => tiles.yearMonth === yearMonth).parts,
+  const month = useMemo(
+    () => tiles.monthly.find((tiles) => tiles.yearMonth === yearMonth),
     [yearMonth, tiles]
   )
   const monthSquare = useMemo(
-    () => monthTiles.square.filter(distinctTiles(monthTiles.new)),
-    [monthTiles]
+    () => month.parts.maxSquare.tiles.filter(distinctTiles(month.new.tiles)),
+    [month]
+  )
+  const monthMaxCluster = useMemo(
+    () => month.parts.maxCluster.tiles.filter(distinctTiles(month.new.tiles)),
+    [month]
   )
   const monthCluster = useMemo(
-    () => monthTiles.cluster.filter(distinctTiles(monthTiles.new)),
-    [monthTiles]
+    () =>
+      month.parts.otherClusters.tiles.filter(distinctTiles(month.new.tiles)),
+    [month]
   )
   const monthRest = useMemo(
-    () => monthTiles.rest.filter(distinctTiles(monthTiles.new)),
-    [monthTiles]
+    () => month.parts.rest.tiles.filter(distinctTiles(month.new.tiles)),
+    [month]
   )
 
   useEffect(() => {
@@ -83,7 +89,7 @@ const Map = ({
         onIndexChange={handleIndexChange}
       >
         <div>{yearMonth}</div>
-        <div>Square: {monthTiles.squareSize}</div>
+        <div>Square: {month.parts.maxSquare.size}</div>
       </PlaybackBar>
       <MapGL
         style={{
@@ -97,12 +103,17 @@ const Map = ({
         zoom={viewState.zoom}
         onViewportChange={setViewState}
       >
-        {monthTiles && (
+        {month && (
           <>
             <Tiles id="square" tiles={monthSquare} color={SQUARE_COLOR} />
+            <Tiles
+              id="maxCluster"
+              tiles={monthMaxCluster}
+              color={MAX_CLUSTER_COLOR}
+            />
             <Tiles id="cluster" tiles={monthCluster} color={CLUSTER_COLOR} />
             <Tiles id="tiles" tiles={monthRest} color={TILE_COLOR} />
-            <Tiles id="new" tiles={monthTiles.new} color={NEW_TILE_COLOR} />
+            <Tiles id="new" tiles={month.new.tiles} color={NEW_TILE_COLOR} />
           </>
         )}
         {monthActivities && (
@@ -131,20 +142,34 @@ export const pageQuery = graphql`
         monthly {
           yearMonth
           parts {
-            squareSize
-            square {
-              x
-              y
+            maxSquare {
+              size
+              tiles {
+                x
+                y
+              }
             }
-            cluster {
-              x
-              y
+            maxCluster {
+              tiles {
+                x
+                y
+              }
+            }
+            otherClusters {
+              tiles {
+                x
+                y
+              }
             }
             rest {
-              x
-              y
+              tiles {
+                x
+                y
+              }
             }
-            new {
+          }
+          new {
+            tiles {
               x
               y
             }

@@ -2,7 +2,7 @@ import "mapbox-gl/dist/mapbox-gl.css"
 
 import {BAR_HEIGHT, Stat, TopBar} from "../components/top-bar"
 import React, {useMemo, useState} from "react"
-import {distinctTiles, getCluster, tilesToOutline} from "../../../utils/tiles"
+import {distinctTiles, tilesToOutline} from "../../../utils/tiles"
 
 import {Activities} from "../components/map-activities"
 import MapGL from "@urbica/react-map-gl"
@@ -15,7 +15,7 @@ import {graphql} from "gatsby"
 const Map = ({
   data: {
     stravaAthlete: {
-      tiles: {parts},
+      tiles: {parts, maxRow: row, maxColumn: column},
     },
     stravaActivities: {nodes: activities, totalCount},
   },
@@ -28,7 +28,8 @@ const Map = ({
   const [settings, setSettings] = useState({
     outlined: false,
     square: true,
-    cluster: true,
+    maxCluster: true,
+    otherClusters: true,
     lines: true,
     activities: true,
   })
@@ -46,7 +47,10 @@ const Map = ({
     [activities]
   )
   const tilesCount =
-    parts.square.length + parts.cluster.length + parts.rest.length
+    parts.maxSquare.tiles.length +
+    parts.maxCluster.tiles.length +
+    parts.otherClusters.tiles.length +
+    parts.rest.tiles.length
 
   const findActivities = useMemo(
     () => createTileIndex(activities),
@@ -61,34 +65,35 @@ const Map = ({
     [activities]
   )
   const allTiles = useMemo(
-    () => [...parts.square, ...parts.cluster, ...parts.rest],
+    () => [
+      ...parts.maxSquare.tiles,
+      ...parts.maxCluster.tiles,
+      ...parts.otherClusters.tiles,
+      ...parts.rest.tiles,
+    ],
     [parts]
   )
-  const fullCluster = useMemo(() => getCluster(allTiles), [allTiles])
-  const nonSquareTiles = useMemo(
-    () => (settings.square ? [...parts.cluster, ...parts.rest] : allTiles),
-    [settings.square, parts, allTiles]
-  )
-  const squareAdjustedCluster = settings.square ? parts.cluster : fullCluster
-  const clusterTiles = settings.cluster ? squareAdjustedCluster : []
+  const squareTiles = settings.square ? parts.maxSquare.tiles : []
+  const maxClusterTiles = settings.maxCluster ? parts.maxCluster.tiles : []
+  const clusterTiles = settings.otherClusters ? parts.otherClusters.tiles : []
   const restTiles = useMemo(
-    () => nonSquareTiles.filter(distinctTiles(clusterTiles)),
-    [nonSquareTiles, clusterTiles]
+    () =>
+      allTiles.filter(
+        distinctTiles([...squareTiles, ...maxClusterTiles, ...clusterTiles])
+      ),
+    [allTiles, squareTiles, maxClusterTiles, clusterTiles]
   )
-  const isDefaultSplit = settings.square && settings.cluster
-  const squareOutline = settings.outlined ? parts.outlines.square : undefined
-  const clusterOutline = useMemo(() => {
-    if (!settings.outlined || !settings.cluster) return undefined
-
-    return isDefaultSplit
-      ? parts.outlines.cluster
-      : tilesToOutline(clusterTiles)
-  }, [settings.outlined, settings.cluster, isDefaultSplit, parts, clusterTiles])
-  const restOutline = useMemo(() => {
+  const isDefaultSplit =
+    settings.square && settings.maxCluster && settings.otherClusters
+  const outlineOf = (part, tiles) => {
     if (!settings.outlined) return undefined
 
-    return isDefaultSplit ? parts.outlines.rest : tilesToOutline(restTiles)
-  }, [settings.outlined, isDefaultSplit, parts, restTiles])
+    return isDefaultSplit ? parts[part].outline : tilesToOutline(tiles)
+  }
+  const squareOutline = outlineOf("square", squareTiles)
+  const maxClusterOutline = outlineOf("maxCluster", maxClusterTiles)
+  const clusterOutline = outlineOf("otherClusters", clusterTiles)
+  const restOutline = outlineOf("rest", restTiles)
 
   return (
     <div style={{display: "flex", flexDirection: "column", height: "100vh"}}>
@@ -97,23 +102,24 @@ const Map = ({
         <Stat value={`${kilometers}km`} label="ridden" />
         <Stat color={palette.tile.color} value={tilesCount} label="tiles" />
         <Stat
-          color={palette.cluster.color}
-          value={parts.square.length + parts.cluster.length}
+          color={palette.maxCluster.color}
+          value={parts.maxCluster.size}
+          label="max cluster"
+        />
+        <Stat
+          color={palette.otherClusters.color}
+          value={parts.otherClusters.tiles.length}
           label="cluster"
         />
         <Stat
           color={palette.maxSquare.color}
-          value={`${parts.squareSize} × ${parts.squareSize}`}
+          value={`${parts.maxSquare.size} × ${parts.maxSquare.size}`}
           label="max square"
         />
-        <Stat
-          color={palette.maxRow.color}
-          value={parts.rowSize}
-          label="max row"
-        />
+        <Stat color={palette.maxRow.color} value={row.size} label="max row" />
         <Stat
           color={palette.maxColumn.color}
-          value={parts.columnSize}
+          value={column.size}
           label="max column"
         />
       </TopBar>
@@ -132,7 +138,7 @@ const Map = ({
             {settings.square && (
               <Tiles
                 id="square"
-                tiles={parts.square}
+                tiles={parts.maxSquare.tiles}
                 outline={squareOutline}
                 onTileClick={setSelectedTile}
                 color={palette.maxSquare.color}
@@ -141,11 +147,18 @@ const Map = ({
               />
             )}
             <Tiles
+              id="maxCluster"
+              tiles={maxClusterTiles}
+              outline={maxClusterOutline}
+              onTileClick={setSelectedTile}
+              {...palette.maxCluster}
+            />
+            <Tiles
               id="cluster"
               tiles={clusterTiles}
               outline={clusterOutline}
               onTileClick={setSelectedTile}
-              {...palette.cluster}
+              {...palette.otherClusters}
             />
             <Tiles
               id="tiles"
@@ -157,7 +170,7 @@ const Map = ({
             {settings.square && (
               <Tiles
                 id="squareBorder"
-                tiles={[parts.squareBorder]}
+                tiles={[parts.maxSquare.border]}
                 color={palette.maxSquare.color}
                 fillOpacity={0}
                 borderOpacity={palette.maxSquare.outlineOpacity}
@@ -175,14 +188,14 @@ const Map = ({
               <>
                 <Tiles
                   id="row"
-                  tiles={[parts.rowBorder]}
+                  tiles={[row.border]}
                   color={palette.maxRow.color}
                   fillOpacity={palette.maxRow.fillOpacity}
                   borderOpacity={palette.maxRow.borderOpacity}
                 />
                 <Tiles
                   id="column"
-                  tiles={[parts.columnBorder]}
+                  tiles={[column.border]}
                   color={palette.maxColumn.color}
                   fillOpacity={palette.maxColumn.fillOpacity}
                   borderOpacity={palette.maxColumn.borderOpacity}
@@ -208,42 +221,58 @@ export const pageQuery = graphql`
     stravaAthlete {
       tiles {
         parts {
-          squareSize
-          squareBorder {
-            x
-            y
+          maxSquare {
             size
+            border {
+              x
+              y
+              size
+            }
+            tiles {
+              x
+              y
+            }
+            outline
           }
-          rowSize
-          rowBorder {
-            x
-            y
-            width
-            height
+          maxCluster {
+            size
+            tiles {
+              x
+              y
+            }
+            outline
           }
-          columnSize
-          columnBorder {
-            x
-            y
-            width
-            height
-          }
-          square {
-            x
-            y
-          }
-          cluster {
-            x
-            y
+          otherClusters {
+            tiles {
+              x
+              y
+            }
+            outline
           }
           rest {
+            tiles {
+              x
+              y
+            }
+            outline
+          }
+        }
+        maxRow {
+          size
+          border {
             x
             y
+            width
+            height
           }
-          outlines {
-            square
-            cluster
-            rest
+        }
+        maxColumn {
+          size
+          border {
+            x
+            y
+            width
+            height
           }
         }
       }

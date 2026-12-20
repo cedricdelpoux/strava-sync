@@ -37,61 +37,60 @@ exports.createSchemaCustomization = ({actions: {createTypes}}) => {
       height: Int
     }
 
-    type TileOutlines {
-      square: [[[[Float]]]]
-      cluster: [[[[Float]]]]
-      rest: [[[[Float]]]]
+    type TilePart {
+      tiles: [Tile]
+      outline: [[[[Float]]]]
     }
 
-    type MonthlyTileOutlines {
-      square: [[[[Float]]]]
-      cluster: [[[[Float]]]]
-      rest: [[[[Float]]]]
-      new: [[[[Float]]]]
+    type SquarePart {
+      tiles: [Tile]
+      size: Int
+      border: TileBorder
+      outline: [[[[Float]]]]
     }
 
+    # \`size\`: every tile of the max cluster, the square included
+    type MaxClusterPart {
+      tiles: [Tile]
+      size: Int
+      outline: [[[[Float]]]]
+    }
+
+    # The four parts never share a tile
     type TileParts {
-      squareBorder: TileBorder
-      squareSize: Int
-      square: [Tile]
-      rowBorder: TileBorder
-      rowSize: Int
-      row: [Tile]
-      columnBorder: TileBorder
-      columnSize: Int
-      column: [Tile]
-      cluster: [Tile]
-      rest: [Tile]
-      outlines: TileOutlines
+      maxSquare: SquarePart
+      maxCluster: MaxClusterPart
+      otherClusters: TilePart
+      rest: TilePart
     }
 
-    type MonthlyTileParts {
-      squareBorder: TileBorder
-      squareSize: Int
-      square: [Tile]
-      rowBorder: TileBorder
-      rowSize: Int
-      row: [Tile]
-      columnBorder: TileBorder
-      columnSize: Int
-      column: [Tile]
-      cluster: [Tile]
-      rest: [Tile]
-      new: [Tile]
-      squareGain: [Tile]
-      clusterGain: [Tile]
-      outlines: MonthlyTileOutlines
+    type TileLine {
+      tiles: [Tile]
+      size: Int
+      border: TileBorder
+    }
+
+    type TileGains {
+      maxSquare: [Tile]
+      allClusters: [Tile]
+      maxCluster: [Tile]
     }
 
     type MonthlyTiles {
       yearMonth: String
       year: String
       month: String
-      parts: MonthlyTileParts
+      parts: TileParts
+      maxRow: TileLine
+      maxColumn: TileLine
+      new: TilePart
+      gains: TileGains
     }
 
     type AthleteTiles {
       parts: TileParts
+      maxRow: TileLine
+      maxColumn: TileLine
       monthly: [MonthlyTiles]
     }
 
@@ -181,12 +180,12 @@ async function recomputeTiles({createNodeField, reporter}) {
 }
 
 async function updateRouteTiles(node, {createNodeField}) {
-  const {distinctTiles, getRouteTiles} = await loadTiles()
+  const {getRouteTiles} = await loadTiles()
 
   createNodeField({
     node,
     name: "tiles",
-    value: getRouteTiles(node, distinctTiles(coveredTiles)),
+    value: getRouteTiles(node, coveredTiles),
   })
 }
 

@@ -3,13 +3,19 @@ import "mapbox-gl/dist/mapbox-gl.css"
 import {
   ACTIVITY_COLOR,
   CLUSTER_COLOR,
+  MAX_CLUSTER_COLOR,
   NEW_TILE_COLOR,
   SQUARE_COLOR,
   TILE_COLOR,
 } from "../colors"
 import {Activities, ActivityPopup} from "../components/map-activities"
 import React, {useEffect, useMemo, useState} from "react"
-import {distinctTiles, getCluster, getSquare} from "../../../utils/tiles"
+import {
+  distinctTiles,
+  getAllClusters,
+  getMaxCluster,
+  getMaxSquare,
+} from "../../../utils/tiles"
 
 import MapGL from "@urbica/react-map-gl"
 import {PlaybackBar} from "../components/playback-bar"
@@ -46,18 +52,36 @@ const Map = ({
     [oldTiles, activity]
   )
   const newTiles = useMemo(() => (activity ? activity.tiles : []), [activity])
-  const square = useMemo(() => getSquare(tilesSoFar), [tilesSoFar])
+  const square = useMemo(() => getMaxSquare(tilesSoFar), [tilesSoFar])
+  const fullMaxCluster = useMemo(
+    () => getMaxCluster(tilesSoFar).tiles,
+    [tilesSoFar]
+  )
+  const maxCluster = useMemo(
+    () => fullMaxCluster.filter(distinctTiles(square.tiles)),
+    [fullMaxCluster, square]
+  )
   const cluster = useMemo(
-    () => getCluster(tilesSoFar).filter(distinctTiles(square.tiles)),
-    [tilesSoFar, square]
+    () =>
+      getAllClusters(tilesSoFar).filter(
+        distinctTiles([...square.tiles, ...fullMaxCluster])
+      ),
+    [tilesSoFar, square, fullMaxCluster]
   )
   const rest = useMemo(
-    () => tilesSoFar.filter(distinctTiles([...square.tiles, ...cluster])),
-    [tilesSoFar, square, cluster]
+    () =>
+      tilesSoFar.filter(
+        distinctTiles([...square.tiles, ...maxCluster, ...cluster])
+      ),
+    [tilesSoFar, square, maxCluster, cluster]
   )
   const visibleSquare = useMemo(
     () => square.tiles.filter(distinctTiles(newTiles)),
     [square, newTiles]
+  )
+  const visibleMaxCluster = useMemo(
+    () => maxCluster.filter(distinctTiles(newTiles)),
+    [maxCluster, newTiles]
   )
   const visibleCluster = useMemo(
     () => cluster.filter(distinctTiles(newTiles)),
@@ -111,6 +135,11 @@ const Map = ({
         {activity && (
           <>
             <Tiles id="square" tiles={visibleSquare} color={SQUARE_COLOR} />
+            <Tiles
+              id="maxCluster"
+              tiles={visibleMaxCluster}
+              color={MAX_CLUSTER_COLOR}
+            />
             <Tiles id="cluster" tiles={visibleCluster} color={CLUSTER_COLOR} />
             <Tiles id="tiles" tiles={visibleRest} color={TILE_COLOR} />
             <Tiles id="new" tiles={newTiles} color={NEW_TILE_COLOR} />

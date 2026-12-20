@@ -26,6 +26,12 @@ describe("package entry point", () => {
     expect(names).toContain("Z")
   })
 
+  it("wraps only functions that strava-tiles exports", () => {
+    Object.keys(entry)
+      .filter((name) => name !== "Z")
+      .forEach((name) => expect(typeof core[name], name).toBe("function"))
+  })
+
   it("calls the functions of strava-tiles", () => {
     expect(entry.Z).toBe(core.Z)
     expect(entry.tileToCoords({x: 1, y: 2})).toEqual(

@@ -66,9 +66,14 @@ const Settings = ({settings, onChange}) => (
       onChange={(square) => onChange({square})}
     />
     <Toggle
+      label="Max cluster"
+      checked={settings.maxCluster}
+      onChange={(maxCluster) => onChange({maxCluster})}
+    />
+    <Toggle
       label="Cluster"
-      checked={settings.cluster}
-      onChange={(cluster) => onChange({cluster})}
+      checked={settings.otherClusters}
+      onChange={(otherClusters) => onChange({otherClusters})}
     />
     <Toggle
       label="Max row & column"

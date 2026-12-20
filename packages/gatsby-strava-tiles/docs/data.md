@@ -69,53 +69,75 @@ does. A tile crossed by two routes is in the `new` of both.
 The type is declared upfront like the others: without the `withRoutes` option,
 `allStravaRoute` has no node and the query returns an empty list.
 
-## `StravaAthlete.tiles.parts`
+## `StravaAthlete.tiles`
 
-The tile coverage across your whole history, split into the largest fully
-covered square, the cluster around it, and the rest.
+The tile coverage across your whole history, in four disjoint parts that
+together hold every covered tile: the largest fully covered square, the max
+cluster, the other clusters and the rest, as on Statshunters.
 
 ```graphql
 {
   stravaAthlete {
     tiles {
       parts {
-        squareSize
-        squareBorder {
-          x
-          y
+        maxSquare {
           size
+          border {
+            x
+            y
+            size
+          }
+          tiles {
+            x
+            y
+          }
+          outline
         }
-        rowSize
-        rowBorder {
-          x
-          y
-          width
-          height
+        maxCluster {
+          size
+          tiles {
+            x
+            y
+          }
+          outline
         }
-        columnSize
-        columnBorder {
-          x
-          y
-          width
-          height
-        }
-        square {
-          x
-          y
-        }
-        row {
-          x
-          y
-        }
-        column {
-          x
-          y
-        }
-        cluster {
-          x
-          y
+        otherClusters {
+          tiles {
+            x
+            y
+          }
+          outline
         }
         rest {
+          tiles {
+            x
+            y
+          }
+          outline
+        }
+      }
+      maxRow {
+        size
+        border {
+          x
+          y
+          width
+          height
+        }
+        tiles {
+          x
+          y
+        }
+      }
+      maxColumn {
+        size
+        border {
+          x
+          y
+          width
+          height
+        }
+        tiles {
           x
           y
         }
@@ -125,50 +147,24 @@ covered square, the cluster around it, and the rest.
 }
 ```
 
-| Field          | Type   | What it is                                                                       |
-| -------------- | ------ | -------------------------------------------------------------------------------- |
-| `squareSize`   | Int    | Side length, in tiles, of the largest square you have fully covered              |
-| `squareBorder` | Tile   | That square as a single tile `size` wide, to draw its outline without its tiles  |
-| `square`       | [Tile] | Every tile inside that square                                                    |
-| `rowSize`      | Int    | Length of the longest unbroken east-west line of covered tiles                   |
-| `rowBorder`    | Tile   | That line as a single `width` x `height` tile, to draw it without its own tiles  |
-| `row`          | [Tile] | Every tile of that line                                                          |
-| `columnSize`   | Int    | Length of the longest unbroken north-south line of covered tiles                 |
-| `columnBorder` | Tile   | Same as `rowBorder`, one tile wide and `columnSize` tall                         |
-| `column`       | [Tile] | Every tile of that line                                                          |
-| `cluster`      | [Tile] | Tiles outside the square, but with all 4 neighbouring tiles also covered         |
-| `rest`         | [Tile] | Every other covered tile                                                         |
-| `outlines`     | Object | `square`, `cluster` and `rest` as outlines rather than individual tiles -- below |
+| Field                 | What it is                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `parts.maxSquare`     | The largest square you have fully covered: `size` is its side, `border` is the square as a single tile `size` wide, to draw it without its tiles |
+| `parts.maxCluster`    | The largest connected group of tiles with all 4 neighbours covered, without the square. `size` counts the whole group, the square included       |
+| `parts.otherClusters` | The tiles with all 4 neighbours covered, outside the square and the max cluster                                                                  |
+| `parts.rest`          | Every other covered tile                                                                                                                         |
+| `maxRow`, `maxColumn` | The longest unbroken east-west and north-south lines. `border` is the line as a single `width` x `height` tile                                   |
 
-`square`, `cluster` and `rest` split the coverage in three: every covered tile
-is in exactly one of them. The max row and the max column are not part of that
-split -- they cross it, and their tiles are also counted in whichever of the
-three they fall in. Draw them as two lines over the map -- that is what they
-are for.
+The `maxRow` and the `maxColumn` are not part of the split: they cross it, and their
+tiles are also in one of the four parts. Draw them as two lines over the map.
 
-## `outlines`
+## `outline`
 
-`square`, `cluster` and `rest` give you one square per tile, each with its own
-four borders. `outlines` gives you the same three areas as the outline of what
-they cover: the border of the union, holes included, as
+`tiles` gives you one square per tile, each with its own four borders. The
+`outline` of a part gives you the same area as the outline of what it covers:
+the border of the union, holes included, as
 [GeoJSON MultiPolygon](https://www.rfc-editor.org/rfc/rfc7946#section-3.1.7)
 coordinates ready to drop into a `geometry`.
-
-```graphql
-{
-  stravaAthlete {
-    tiles {
-      parts {
-        outlines {
-          square
-          cluster
-          rest
-        }
-      }
-    }
-  }
-}
-```
 
 Both shapes are always computed, so which one you use is decided by what you
 query, not by an option -- query the tiles to draw a grid of squares, the
@@ -176,7 +172,7 @@ outline to draw one continuous shape. The outline is what you want when:
 
 - **the grid lines are noise.** One shape per area instead of a border around
   every tile.
-- **you are drawing a lot of tiles.** A whole history of 13882 tiles is 3
+- **you are drawing a lot of tiles.** A whole history of 13882 tiles is 4
   features to outline instead of 13882 -- a 72x72 max square is a single
   rectangle, 5 points.
 - **the shape has to fit in a URL.** A static map image carries its overlay in
@@ -184,15 +180,12 @@ outline to draw one continuous shape. The outline is what you want when:
 
 Do not expect it to save bytes on its own. An area that is compact shrinks a
 lot, but scattered tiles do not: an isolated tile is 5 outline points where it
-was 1 `{x, y}` pair. Across a real 13882-tile history the three parts together
-came out at 167 kB as outlines against 271 kB as tiles -- a win, but one that
-comes from the max square and the cluster, not from `rest`.
+was 1 `{x, y}` pair, so `rest` is rarely a win.
 
 ## `StravaAthlete.tiles.monthly`
 
-The same breakdown as `parts` above, computed cumulatively for each calendar
-month you have an activity in -- as if your history stopped at the end of
-that month.
+The same breakdown, computed cumulatively for each calendar month you have an
+activity in -- as if your history stopped at the end of that month.
 
 ```graphql
 {
@@ -203,30 +196,40 @@ that month.
         year
         month
         parts {
-          squareSize
-          rowSize
-          columnSize
-          square {
-            x
-            y
+          maxSquare {
+            size
+            tiles {
+              x
+              y
+            }
           }
-          row {
-            x
-            y
+          maxCluster {
+            tiles {
+              x
+              y
+            }
           }
-          column {
-            x
-            y
-          }
-          cluster {
-            x
-            y
+          otherClusters {
+            tiles {
+              x
+              y
+            }
           }
           rest {
+            tiles {
+              x
+              y
+            }
+          }
+        }
+        new {
+          tiles {
             x
             y
           }
-          new {
+        }
+        gains {
+          maxSquare {
             x
             y
           }
@@ -237,15 +240,12 @@ that month.
 }
 ```
 
-`parts` has every field listed above -- `squareBorder`, `rowBorder` and
-`columnBorder` included -- plus:
+An entry has the same `parts`, `maxRow` and `maxColumn` as above, plus:
 
-| Field         | Type   | What it is                                                    |
-| ------------- | ------ | ------------------------------------------------------------- |
-| `new`         | [Tile] | Tiles first covered during that specific month                |
-| `outlines`    | Object | `square`, `cluster`, `rest` and `new` as outlines, as above   |
-| `squareGain`  | [Tile] | Tiles the max square gained during that month, empty for most |
-| `clusterGain` | [Tile] | Tiles that joined the cluster during that month               |
+| Field   | Type       | What it is                                                                                                                                                                   |
+| ------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `new`   | Tiles part | `tiles` and `outline` of the tiles first covered during that specific month                                                                                                  |
+| `gains` | Object     | `maxSquare`, `allClusters` and `maxCluster`: the tiles each shape gained during that month. `allClusters` counts every cluster tile, the square and the max cluster included |
 
 ## Example
 

@@ -1,5 +1,6 @@
 export const SQUARE_COLOR = "#f070a1"
 export const CLUSTER_COLOR = "#12c998"
+export const MAX_CLUSTER_COLOR = "#3b9bf0"
 export const TILE_COLOR = "#664930"
 export const MAX_ROW_COLOR = "#c34271"
 export const NEW_TILE_COLOR = "#16ffbd"
@@ -7,7 +8,12 @@ export const ACTIVITY_COLOR = "#c34271"
 
 export const PALETTE = {
   tile: {color: TILE_COLOR, fillOpacity: 0.1, borderOpacity: 0.15},
-  cluster: {color: CLUSTER_COLOR, fillOpacity: 0.1, borderOpacity: 0.15},
+  maxCluster: {
+    color: MAX_CLUSTER_COLOR,
+    fillOpacity: 0.1,
+    borderOpacity: 0.15,
+  },
+  otherClusters: {color: CLUSTER_COLOR, fillOpacity: 0.1, borderOpacity: 0.15},
   maxSquare: {
     color: SQUARE_COLOR,
     fillOpacity: 0.1,
