@@ -30,7 +30,7 @@ const write = (tiles) =>
 
 const tiles = {
   activities: {1: [{x: 1, y: 2}]},
-  athlete: {parts: {squareSize: 1}},
+  athlete: {parts: {maxSquare: {size: 1}}},
   routes: {7: {all: [{x: 1, y: 2}], new: []}},
 }
 
@@ -44,7 +44,9 @@ test("reads the tiles of an activity", async () => {
 test("reads the tiles of the athlete", async () => {
   await write(tiles)
 
-  expect(await getAthleteTiles(paths())).toEqual({parts: {squareSize: 1}})
+  expect(await getAthleteTiles(paths())).toEqual({
+    parts: {maxSquare: {size: 1}},
+  })
 })
 
 test("reads the tiles of a route", async () => {

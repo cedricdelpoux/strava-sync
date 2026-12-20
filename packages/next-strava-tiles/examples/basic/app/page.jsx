@@ -15,7 +15,7 @@ export default async function Page() {
   return (
     <>
       <h1>Tiles</h1>
-      <p>Largest square: {athleteTiles?.parts.squareSize ?? 0} tiles</p>
+      <p>Largest square: {athleteTiles?.parts.maxSquare.size ?? 0} tiles</p>
       <h2>Activities</h2>
       <ul>
         {await Promise.all(

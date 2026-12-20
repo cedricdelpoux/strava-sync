@@ -91,7 +91,7 @@ Returns the tiles an activity was the first to cover, `[{x, y}]`, not the ones i
 
 ### `getAthleteTiles(paths?)`
 
-Returns your coverage over the whole history and month by month: the largest fully covered square, the cluster around it, the rest, the rows, the columns and their outlines. It returns `null` before the first computation.
+Returns your coverage over the whole history and month by month: four disjoint `parts` (the largest fully covered square, the max cluster, the other clusters, the rest, each with its tiles and outline), the longest `maxRow` and `maxColumn`, and a `monthly` entry for each month. It returns `null` before the first computation.
 
 ### `getRouteTiles(routeId, paths?)`
 
