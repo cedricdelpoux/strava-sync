@@ -82,7 +82,7 @@ Astro loads the collections in parallel. Once `astro-loader-strava` has started 
 ### Entries
 
 - `stravaActivityTilesLoader`: one entry per activity with a track, its id being the Strava id and its data `{id, tiles}`: the tiles the activity was the first to cover, not the ones it crosses that an earlier activity already covered.
-- `stravaAthleteTilesLoader`: one entry, its id being the Strava id of the athlete (read from the store; without an athlete, the collection is empty and the loader warns). Its data are your coverage over the whole history and month by month: `{parts, monthly}`, with the largest fully covered square, the cluster around it, the rest, the rows, the columns and their outlines.
+- `stravaAthleteTilesLoader`: one entry, its id being the Strava id of the athlete (read from the store; without an athlete, the collection is empty and the loader warns). Its data are your coverage over the whole history and month by month: `{parts, maxRow, maxColumn, monthly}`: four disjoint `parts` (the largest fully covered square, the max cluster, the other clusters, the rest, each with its tiles and outline), the longest `maxRow` and `maxColumn`, and a `monthly` entry for each month.
 - `stravaRouteTilesLoader`: one entry per route, its id being the Strava id and its data `{id, all, new}`: every tile the route crosses, and the ones no activity has covered yet, the tiles it would earn. It needs the `athlete.withRoutes` option of `astro-loader-strava`, without it the collection is empty. RideWithGPS routes are not tiled.
 - `createStravaActivityTilesSchema()`, `createStravaAthleteTilesSchema()` and `createStravaRouteTilesSchema()` build the schemas. The loaders declare them by default.
 
