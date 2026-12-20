@@ -33,7 +33,7 @@ describe("runCli", () => {
     const written = JSON.parse(await fs.readFile(out, "utf8"))
 
     expect(written.activities["1"].length).toBeGreaterThan(0)
-    expect(written.athlete.parts.square).toBeDefined()
+    expect(written.athlete.parts.maxSquare).toBeDefined()
     expect(written.routes).toEqual({})
   })
 

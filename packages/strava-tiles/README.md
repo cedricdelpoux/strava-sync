@@ -56,22 +56,42 @@ const {activityTiles, athleteTiles, routeTiles} = computeTiles({
 })
 
 activityTiles.get(activityId) // [{x, y}, ...], the tiles it was the first to cover
-athleteTiles.parts.square // the largest fully covered square
+athleteTiles.parts.maxSquare.tiles // the largest fully covered square
 routeTiles.get(routeId) // {all, new}
 ```
 
 An activity is any object with an `id`, a `start_date` and `coordinates`, a list of `[lng, lat]` points, which is what `strava-sync` stores. A raw `latlng` stream in its `streams` makes a gap of more than 10 km a GPS pause, whose tiles do not count.
 
-| Function                                  | What it does                                                                                             |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `computeTiles({activities, routes, ...})` | `{activityTiles, athleteTiles, routeTiles, coveredTiles}`, the maps being keyed by id                    |
-| `readRoutes(store)`                       | The routes of a `strava-sync` store with their `coordinates`                                             |
-| `getActivityTiles(activity, allTiles)`    | The tiles of an activity that `allTiles` does not hold                                                   |
-| `getAthleteTiles(tiles, tilesByMonth)`    | The coverage of the athlete: square, cluster, rest, row, column and outlines, overall and month by month |
-| `getRouteTiles(route, isNewTile)`         | `{all, new}`                                                                                             |
-| `pointsToTiles`, `getTileActivities`      | The tiles of a track, and the activities crossing each tile                                              |
-| `tileToCoords`, `tilesToOutline`          | The corners of a tile, and the outlines of a set of tiles                                                |
-| `lngToX`, `latToY`, `xToLng`, `yToLat`... | The conversions between coordinates and tiles, and `distanceInMeters`                                    |
+| Function                                    | What it does                                                                                                            |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `computeTiles({activities, routes, ...})`   | `{activityTiles, athleteTiles, routeTiles, coveredTiles}`, the maps being keyed by id                                   |
+| `readRoutes(store)`                         | The routes of a `strava-sync` store with their `coordinates`                                                            |
+| `getActivityTiles(activity, allTiles)`      | The tiles of an activity that `allTiles` does not hold                                                                  |
+| `getAthleteTiles(tiles, tilesByMonth)`      | The coverage of the athlete: `{parts, maxRow, maxColumn, monthly}`, described below                                     |
+| `getRouteTiles(route, coveredTiles)`        | `{all, new}`, the tiles of a route and the ones `coveredTiles` does not hold                                            |
+| `getMaxSquare`, `getMaxRow`, `getMaxColumn` | The largest square, the longest row and column of a set of tiles: `{size, tiles, border}`                               |
+| `getAllClusters`, `getMaxCluster`           | The tiles whose 4 neighbours are covered, and the largest connected group of them, the square included: `{size, tiles}` |
+| `getGains(before, after)`                   | `{maxSquare, allClusters, maxCluster}`, the tiles of each shape that `after` adds to `before`                           |
+| `pointsToTiles`, `getTileActivities`        | The tiles of a track, and the activities crossing each tile                                                             |
+| `tileToCoords`, `tilesToOutline`            | The corners of a tile, and the outlines of a set of tiles                                                               |
+| `lngToX`, `latToY`, `xToLng`, `yToLat`...   | The conversions between coordinates and tiles, and `distanceInMeters`                                                   |
+
+## Athlete tiles
+
+`getAthleteTiles` returns `{parts, maxRow, maxColumn, monthly}`.
+
+| Field                 | What it is                                                                                                                                                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parts.maxSquare`     | `{tiles, size, border, outline}`, the largest fully covered square, `size` being its side                                                                                                                  |
+| `parts.maxCluster`    | `{tiles, size, outline}`, the largest connected group of cluster tiles without the square, `size` counting the whole group, the square included, as Statshunters does                                      |
+| `parts.otherClusters` | `{tiles, outline}`, the clusters other than the max cluster                                                                                                                                                |
+| `parts.rest`          | `{tiles, outline}`, every other covered tile                                                                                                                                                               |
+| `maxRow`, `maxColumn` | `{tiles, size, border}`, the longest east-west and north-south lines, drawn over the parts rather than one of them                                                                                         |
+| `monthly`             | One entry per month, as if the history stopped at its end: `{yearMonth, year, month, parts, maxRow, maxColumn, new, gains}`                                                                                |
+| `monthly[].new`       | `{tiles, outline}`, the tiles first covered during the month                                                                                                                                               |
+| `monthly[].gains`     | `{maxSquare, allClusters, maxCluster}`, the tiles each shape gained during the month. `gains.allClusters` counts every cluster tile, the square and the max cluster included, unlike `parts.otherClusters` |
+
+The four parts never share a tile and together hold every covered tile. An `outline` is the `tilesToOutline` of the part, GeoJSON MultiPolygon coordinates.
 
 Every function that logs takes a `logger` with `info`, `warn` and `error` methods. Nothing is logged by default, `consoleLogger` prints to the console.
 

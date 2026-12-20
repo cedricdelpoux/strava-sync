@@ -46,7 +46,7 @@ function getActivityImages({activities, groups}) {
     if (!group)
       return {ids, added: [], clustered: [], coverage: [], squareGain: []}
 
-    const {squareGain, clusterGain: clustered} = getGains(
+    const {maxSquare: squareGain, allClusters: clustered} = getGains(
       group.before,
       group.after
     )

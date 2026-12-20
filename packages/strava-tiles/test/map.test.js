@@ -8,7 +8,12 @@ import {
   xToLng,
   yToLat,
 } from "../lib/map.js"
-import {getMaxColumn, getMaxRow, getSquare, tileToCoords} from "../lib/tiles.js"
+import {
+  getMaxColumn,
+  getMaxRow,
+  getMaxSquare,
+  tileToCoords,
+} from "../lib/tiles.js"
 
 describe("map helpers", () => {
   it("converts coordinates to tiles and back", () => {
@@ -60,7 +65,7 @@ describe("tileToCoords", () => {
 
 describe("without tiles", () => {
   it("has an empty square, row and column", () => {
-    expect(getSquare([]).tiles).toEqual([])
+    expect(getMaxSquare([]).tiles).toEqual([])
     expect(getMaxRow([]).tiles).toEqual([])
     expect(getMaxColumn([]).tiles).toEqual([])
   })

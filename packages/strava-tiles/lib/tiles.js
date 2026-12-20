@@ -254,7 +254,7 @@ function runToTiles({from, to}) {
 
 // Largest fully covered square, by the classic dynamic program, walking
 // the tiles in decreasing x, then decreasing y
-function getSquare(tiles) {
+function getMaxSquare(tiles) {
   const dp = new Map()
   let maxSquare = {size: 0}
 
@@ -355,9 +355,10 @@ function getMaxColumn(tiles) {
   }
 }
 
-function getCluster(tiles) {
-  const tilesSet = new Set(tiles.map((tile) => `${tile.x}-${tile.y}`))
-  const cluster = []
+// Every covered tile whose four orthogonal neighbours are covered too
+function getAllClusters(tiles) {
+  const tilesSet = new Set(tiles.map(tileKey))
+  const allClusters = []
 
   tiles.forEach(({x, y}) => {
     if (
@@ -366,74 +367,122 @@ function getCluster(tiles) {
       tilesSet.has(`${x}-${y - 1}`) &&
       tilesSet.has(`${x}-${y + 1}`)
     ) {
-      cluster.push({x, y})
+      allClusters.push({x, y})
     }
   })
 
-  return cluster
+  return allClusters
 }
 
-function getGains(before, after) {
+// Largest 4-connected group of tiles, the first one on ties
+function getLargestComponent(tiles) {
+  return getComponents(tiles).reduce(
+    (largest, group) => (group.length > largest.length ? group : largest),
+    []
+  )
+}
+
+// Largest 4-connected group of all clusters, the square included
+function getMaxCluster(tiles) {
+  const maxCluster = getLargestComponent(getAllClusters(tiles))
+
+  return {size: maxCluster.length, tiles: maxCluster}
+}
+
+function getPart(tiles, extra = {}) {
+  return {...extra, tiles, outline: tilesToOutline(tiles)}
+}
+
+// The covered tiles split in disjoint parts, as Statshunters does
+function getParts(tiles, square, allClusters, fullMaxCluster) {
+  const maxClusterTiles = fullMaxCluster.filter(distinctTiles(square.tiles))
+  const otherClusters = allClusters.filter(
+    distinctTiles([...square.tiles, ...fullMaxCluster])
+  )
+  const rest = tiles.filter(distinctTiles([...square.tiles, ...allClusters]))
+
   return {
-    squareGain: getSquare(after).tiles.filter(
-      distinctTiles(getSquare(before).tiles)
-    ),
-    clusterGain: getCluster(after).filter(distinctTiles(getCluster(before))),
+    maxSquare: getPart(square.tiles, {
+      size: square.size,
+      border: square.border,
+    }),
+    maxCluster: getPart(maxClusterTiles, {size: fullMaxCluster.length}),
+    otherClusters: getPart(otherClusters),
+    rest: getPart(rest),
   }
 }
 
+// Max square, max cluster, max row and max column of a set of tiles, with all the clusters
+// and the whole max cluster for the gains
+function getCoverage(tiles) {
+  const square = getMaxSquare(tiles)
+  const allClusters = getAllClusters(tiles)
+  const fullMaxCluster = getLargestComponent(allClusters)
+
+  return {
+    parts: getParts(tiles, square, allClusters, fullMaxCluster),
+    maxRow: getMaxRow(tiles),
+    maxColumn: getMaxColumn(tiles),
+    maxSquare: square,
+    allClusters,
+    fullMaxCluster,
+  }
+}
+
+function getGainsBetween(before, after, afterAllClusters, afterMaxCluster) {
+  const beforeAllClusters = getAllClusters(before)
+
+  return {
+    maxSquare: getMaxSquare(after).tiles.filter(
+      distinctTiles(getMaxSquare(before).tiles)
+    ),
+    allClusters: afterAllClusters.filter(distinctTiles(beforeAllClusters)),
+    maxCluster: afterMaxCluster.filter(
+      distinctTiles(getLargestComponent(beforeAllClusters))
+    ),
+  }
+}
+
+// The tiles `after` adds to `before`, on whole shapes
+function getGains(before, after) {
+  const afterAllClusters = getAllClusters(after)
+
+  return getGainsBetween(
+    before,
+    after,
+    afterAllClusters,
+    getLargestComponent(afterAllClusters)
+  )
+}
+
 function getMonthly(tilesByMonth) {
-  return Object.keys(tilesByMonth).reduce((acc, yearMonth) => {
+  return Object.keys(tilesByMonth).map((yearMonth) => {
     const {old: oldTiles, new: newTiles} = tilesByMonth[yearMonth]
     const allTiles = [...oldTiles, ...newTiles]
-    const square = getSquare(allTiles)
-    const row = getMaxRow(allTiles)
-    const column = getMaxColumn(allTiles)
-    const cluster = getCluster(allTiles)
-    const clusterTiles = cluster.filter(distinctTiles(square.tiles))
-    const restTiles = allTiles.filter(
-      distinctTiles([...square.tiles, ...cluster])
-    )
-    const {squareGain, clusterGain} = getGains(oldTiles, allTiles)
+    const {parts, maxRow, maxColumn, allClusters, fullMaxCluster} =
+      getCoverage(allTiles)
 
-    acc.push({
+    return {
       yearMonth,
       year: yearMonth.substring(0, 4),
       month: yearMonth.substring(5, 7),
-      parts: {
-        squareBorder: square.border,
-        squareSize: square.size,
-        square: square.tiles,
-        rowBorder: row.border,
-        rowSize: row.size,
-        row: row.tiles,
-        columnBorder: column.border,
-        columnSize: column.size,
-        column: column.tiles,
-        cluster: clusterTiles,
-        rest: restTiles,
-        new: newTiles,
-        squareGain,
-        clusterGain,
-        outlines: {
-          square: tilesToOutline(square.tiles),
-          cluster: tilesToOutline(clusterTiles),
-          rest: tilesToOutline(restTiles),
-          new: tilesToOutline(newTiles),
-        },
-      },
-    })
-
-    return acc
-  }, [])
+      parts,
+      maxRow,
+      maxColumn,
+      new: getPart(newTiles),
+      gains: getGainsBetween(oldTiles, allTiles, allClusters, fullMaxCluster),
+    }
+  })
 }
 
 export {
-  getCluster,
+  getCoverage,
+  getAllClusters,
+  getMaxCluster,
   getMaxColumn,
   getMaxRow,
   tilesToOutline,
-  getSquare,
+  getMaxSquare,
   getGains,
   getMonthly,
   uniqueTiles,

@@ -2,7 +2,6 @@ import {getActivityTiles} from "./activity.js"
 import {getAthleteTiles} from "./athlete.js"
 import {silentLogger} from "./logger.js"
 import {getRouteTiles} from "./route.js"
-import {distinctTiles} from "./tiles.js"
 import {getActivityTrack} from "./track.js"
 
 // New tiles only make sense in chronological order, which Strava doesn't
@@ -56,9 +55,8 @@ export const computeTiles = ({
       coveredTiles.push(...newTiles)
     })
 
-  const isNewTile = distinctTiles(coveredTiles)
   const routeTiles = new Map(
-    routes.map((route) => [route.id, getRouteTiles(route, isNewTile)])
+    routes.map((route) => [route.id, getRouteTiles(route, coveredTiles)])
   )
 
   logger.info(
