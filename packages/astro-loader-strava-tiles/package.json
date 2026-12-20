@@ -1,6 +1,6 @@
 {
   "name": "astro-loader-strava-tiles",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "Astro content loaders to compute the map tiles covered by your Strava activities",
   "repository": {
     "type": "git",
@@ -67,7 +67,7 @@
   },
   "dependencies": {
     "strava-sync": "^1.3.0",
-    "strava-tiles": "^1.0.0"
+    "strava-tiles": "^2.0.0"
   },
   "devDependencies": {
     "astro": "^7.5.1"
