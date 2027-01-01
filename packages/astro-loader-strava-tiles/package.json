@@ -70,7 +70,7 @@
     "strava-tiles": "^2.0.0"
   },
   "devDependencies": {
-    "astro": "^7.5.1"
+    "astro": "^7.5.4"
   },
   "scripts": {
     "build": "tsc",
