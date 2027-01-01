@@ -69,7 +69,7 @@
     "open": "^8.4.0"
   },
   "devDependencies": {
-    "vite": "^8.3.8"
+    "vite": "^8.4.6"
   },
   "scripts": {
     "build": "tsc",
